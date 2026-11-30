@@ -9,6 +9,7 @@
 | 文档 | 说明 | 来源 |
 | --- | --- | --- |
 | [tool-ideas-100.md](./tool-ideas-100.md) | 小工具站功能选题清单（100 例）：6 大类选题与上线优先级建议（只读快照） | [飞书知识库原文](https://my.feishu.cn/wiki/WlOEwvINPiPA1SkOWAOctW0f6qb) |
+| [tool-implementation.md](./tool-implementation.md) | 工具实现清单：每个工具的状态、实现入口、依赖与待服务端项 | 项目内维护，随开发同步 |
 
 ## 技术选型决策
 
@@ -42,8 +43,12 @@
 | 工具卡片 | `src/components/tool-card.tsx` | 图标 + 名称 + 分类 + 介绍 + 网址 + 进入按钮；`available` 整卡可点、`planned` 置灰显示「即将上线」 |
 | 全局布局与头尾 | `src/app/layout.tsx`、`src/components/site-header.tsx`、`src/components/site-footer.tsx` | HTML 骨架、站点元信息、公共头尾 |
 | 全局样式与主题 | `src/app/globals.css` | Tailwind 入口、品牌色 `brand`、系统字体栈、明暗模式变量 |
-| 工具详情页（规划中） | `src/app/tools/<slug>/page.tsx` | 每个工具一个独立路由页面，尚未开发 |
+| 工具页骨架与通用 UI | `src/components/tool-shell.tsx`、`src/components/ui/tool-ui.tsx` | 工具页统一布局，以及按钮/面板/文本域/复制/统计卡等复用组件 |
+| 文本算法与加解密 | `src/lib/text.ts`、`src/lib/crypto.ts` | 字数统计、LCS diff、洗牌、词密度等纯函数；AES-GCM 加解密 |
+| 文本类工具页（19 个已上线） | `src/app/tools/<slug>/` | 每个工具一个路由，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
 | 后端能力（规划中） | `src/app/api/` | 短链、动态二维码、会员支付等，尚未开发 |
+
+> 单个工具的状态、入口文件与依赖明细统一维护在 [tool-implementation.md](./tool-implementation.md)，新增或上线工具时必须同步该表。
 
 ## 目录结构（当前实际）
 
@@ -53,13 +58,19 @@ src/
 │   ├── globals.css          # 全局样式、品牌色与字体栈
 │   ├── layout.tsx           # 根布局、metadata、头尾装配
 │   ├── page.tsx             # 导航首页
+│   ├── tools/               # 工具详情页，每个 slug 一个目录（page.tsx + 客户端组件）
 │   └── favicon.ico
 ├── components/
 │   ├── site-header.tsx      # 站点头部
 │   ├── site-footer.tsx      # 站点底部
 │   ├── tool-nav.tsx         # 搜索 + 分类 Tab + 卡片网格（客户端）
 │   ├── tool-card.tsx        # 单个工具卡片
-│   └── tool-icon.tsx        # 内置 SVG 图标组件
+│   ├── tool-shell.tsx       # 工具页统一骨架（面包屑/标题/分类）
+│   ├── tool-icon.tsx        # 内置 SVG 图标组件
+│   └── ui/tool-ui.tsx       # 通用 UI 组件
+├── lib/
+│   ├── text.ts              # 文本统计、diff、洗牌、词密度
+│   └── crypto.ts            # AES-GCM 文本加解密
 └── config/
     ├── tools.ts             # 工具注册表（唯一数据源）
     └── tool-icons.ts        # 图标映射与分类主题色
@@ -73,4 +84,5 @@ src/
 4. 创建 `src/app/tools/<slug>/page.tsx` 实现工具页面；
 5. 把该条目的 `status` 改为 `"available"`，导航卡片自动变为可跳转链接——无需改动任何组件代码；
 6. 新分类在 `CATEGORIES` 中登记后，导航页的 Tab、筛选与主题色自动生效；
-7. 按 `AGENTS.md` 的同步规则，在本文件「功能实现索引」登记或更新对应条目，与代码同一提交完成。
+7. 若工具依赖服务端能力，先不建页面，在 `ToolMeta` 填写 `blockedReason`，卡片会显示「待服务端」，并在 `doc/tool-implementation.md` 记录方案；
+8. 按 `AGENTS.md` 的同步规则，在 `doc/tool-implementation.md` 与本文件「功能实现索引」登记或更新对应条目，与代码同一提交完成。

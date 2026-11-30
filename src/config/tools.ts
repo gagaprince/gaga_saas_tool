@@ -36,6 +36,8 @@ export interface ToolMeta {
   keywords?: string[];
   /** 默认 planned；页面上线后置为 available */
   status?: ToolStatus;
+  /** planned 状态下的阻塞原因，如依赖服务端能力，用于后续排期 */
+  blockedReason?: string;
 }
 
 export const CATEGORIES: ToolCategory[] = [
@@ -73,26 +75,26 @@ export const CATEGORIES: ToolCategory[] = [
 
 export const TOOLS: ToolMeta[] = [
   // ── 文本类（20） ─────────────────────────────────────────────
-  { slug: "json-formatter", name: "JSON 格式化", description: "JSON 在线格式化、压缩与语法校验", category: "text", keywords: ["json", "格式化", "压缩"] },
-  { slug: "text-case-converter", name: "大小写转换", description: "英文文本大小写批量转换", category: "text" },
-  { slug: "text-cleaner", name: "文本清理", description: "去除空格、换行与脏字符", category: "text" },
-  { slug: "word-counter", name: "字数统计", description: "统计中文字数、标点与字符数", category: "text" },
-  { slug: "text-diff", name: "文本对比", description: "两段文本差异对比（diff）", category: "text", keywords: ["diff"] },
-  { slug: "random-name-generator", name: "随机姓名", description: "随机生成中英文姓名", category: "text" },
-  { slug: "nickname-generator", name: "昵称生成", description: "随机生成昵称与网名", category: "text" },
-  { slug: "text-encoder", name: "编码转换", description: "URL、Base64、Unicode 编解码", category: "text", keywords: ["base64", "url encode", "unicode"] },
-  { slug: "simplified-traditional-converter", name: "简繁转换", description: "中文简体与繁体互转", category: "text" },
-  { slug: "pinyin-extractor", name: "拼音提取", description: "提取汉字拼音与首字母", category: "text" },
-  { slug: "text-splitter", name: "文本分割", description: "按行或符号拆分文本", category: "text" },
-  { slug: "text-merger", name: "文本合并", description: "多行文本拼接合并", category: "text" },
-  { slug: "lorem-ipsum-zh", name: "占位文案", description: "生成中文乱数假文", category: "text", keywords: ["lorem", "假文"] },
-  { slug: "web-text-extractor", name: "网页正文提取", description: "粘贴链接提取网页正文", category: "text" },
-  { slug: "dedupe-lines", name: "重复行去重", description: "行去重并统计重复次数", category: "text" },
-  { slug: "shuffle-lines", name: "文本洗牌", description: "句子或文本行随机打乱", category: "text" },
-  { slug: "text-encryption", name: "文本加密", description: "AES 等方式的文本加密解密", category: "text", keywords: ["aes"] },
-  { slug: "markdown-to-html", name: "Markdown 转 HTML", description: "Markdown 实时转换为 HTML", category: "text" },
-  { slug: "text-to-qrcode", name: "文本二维码", description: "将文本内容生成二维码", category: "text", keywords: ["qrcode"] },
-  { slug: "keyword-density", name: "关键词密度", description: "统计词频与关键词密度", category: "text" },
+  { slug: "json-formatter", name: "JSON 格式化", description: "JSON 在线格式化、压缩与语法校验", category: "text", keywords: ["json", "格式化", "压缩"], status: "available" },
+  { slug: "text-case-converter", name: "大小写转换", description: "英文文本大小写批量转换", category: "text", status: "available" },
+  { slug: "text-cleaner", name: "文本清理", description: "去除空格、换行与脏字符", category: "text", status: "available" },
+  { slug: "word-counter", name: "字数统计", description: "统计中文字数、标点与字符数", category: "text", status: "available" },
+  { slug: "text-diff", name: "文本对比", description: "两段文本差异对比（diff）", category: "text", keywords: ["diff"], status: "available" },
+  { slug: "random-name-generator", name: "随机姓名", description: "随机生成中英文姓名", category: "text" , status: "available" },
+  { slug: "nickname-generator", name: "昵称生成", description: "随机生成昵称与网名", category: "text", status: "available" },
+  { slug: "text-encoder", name: "编码转换", description: "URL、Base64、Unicode 编解码", category: "text", keywords: ["base64", "url encode", "unicode"], status: "available" },
+  { slug: "simplified-traditional-converter", name: "简繁转换", description: "中文简体与繁体互转", category: "text", status: "available" },
+  { slug: "pinyin-extractor", name: "拼音提取", description: "提取汉字拼音与首字母", category: "text", status: "available" },
+  { slug: "text-splitter", name: "文本分割", description: "按行或符号拆分文本", category: "text", status: "available" },
+  { slug: "text-merger", name: "文本合并", description: "多行文本拼接合并", category: "text", status: "available" },
+  { slug: "lorem-ipsum-zh", name: "占位文案", description: "生成中文乱数假文", category: "text", keywords: ["lorem", "假文"], status: "available" },
+  { slug: "web-text-extractor", name: "网页正文提取", description: "粘贴链接提取网页正文", category: "text", blockedReason: "浏览器跨域限制无法直接抓取网页，需要服务端代理抓取与正文解析（API Routes 排期实现）" },
+  { slug: "dedupe-lines", name: "重复行去重", description: "行去重并统计重复次数", category: "text", status: "available" },
+  { slug: "shuffle-lines", name: "文本洗牌", description: "句子或文本行随机打乱", category: "text", status: "available" },
+  { slug: "text-encryption", name: "文本加密", description: "AES 等方式的文本加密解密", category: "text", keywords: ["aes"], status: "available" },
+  { slug: "markdown-to-html", name: "Markdown 转 HTML", description: "Markdown 实时转换为 HTML", category: "text", status: "available" },
+  { slug: "text-to-qrcode", name: "文本二维码", description: "将文本内容生成二维码", category: "text", keywords: ["qrcode"], status: "available" },
+  { slug: "keyword-density", name: "关键词密度", description: "统计词频与关键词密度", category: "text", status: "available" },
 
   // ── 图片媒体类（20） ─────────────────────────────────────────
   { slug: "image-compressor", name: "图片压缩", description: "在线压缩图片、减小文件体积", category: "image" },

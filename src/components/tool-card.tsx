@@ -54,8 +54,11 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
             <span className="absolute inset-x-1/2 bottom-0 border-b-2 border-transparent transition-all duration-200 group-hover/btn:inset-x-0 group-hover/btn:border-brand" />
           </span>
         ) : (
-          <span className="ml-3 shrink-0 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500">
-            即将上线
+          <span
+            title={tool.blockedReason}
+            className="ml-3 shrink-0 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500"
+          >
+            {tool.blockedReason ? "待服务端" : "即将上线"}
           </span>
         )}
       </div>
