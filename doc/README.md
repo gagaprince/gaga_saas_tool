@@ -28,9 +28,11 @@
 ## 目录结构
 
 - `src/config/tools.ts`：工具注册表（唯一数据源），定义分类、100 个工具的 slug / 名称 / 描述 / 状态
+- `src/config/tool-icons.ts`：图标与分类主题色配置（slug → 图标映射，未命中回退分类默认图标）
 - `src/app/page.tsx`：导航首页，从注册表读取数据并按分类分组渲染
-- `src/components/tool-nav.tsx`：极简目录流（关键词搜索 + 分类锚点导航，客户端组件）
-- `src/components/tool-tag.tsx`：纯文字工具标签，悬停浮出工具介绍；`available` 渲染为链接、`planned` 置灰并加圆点标记
+- `src/components/tool-nav.tsx`：tool.lu 风格导航（关键词搜索 + 分类 Tab + 卡片网格，客户端组件）
+- `src/components/tool-card.tsx`：工具卡片（圆形图标 + 名称 + 分类 + 介绍 + 网址 + 进入按钮），`available` 整卡可点、`planned` 置灰显示「即将上线」
+- `src/components/tool-icon.tsx`：内置手写 SVG 图标集，无第三方图标依赖
 - `src/components/site-header.tsx` / `site-footer.tsx`：站点头尾
 - `src/app/tools/<slug>/page.tsx`：每个工具一个独立路由页面（待开发）
 - `src/app/api/`：后续后端能力（短链、动态二维码、会员支付等）

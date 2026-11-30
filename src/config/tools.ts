@@ -196,3 +196,9 @@ export const getToolBySlug = (slug: string): ToolMeta | undefined =>
 export const getToolsByCategory = (
   categorySlug: ToolCategorySlug,
 ): ToolMeta[] => TOOLS.filter((tool) => tool.category === categorySlug);
+
+export const getCategory = (
+  categorySlug: ToolCategorySlug,
+): ToolCategory =>
+  CATEGORIES.find((category) => category.slug === categorySlug) ??
+  CATEGORIES[0];
