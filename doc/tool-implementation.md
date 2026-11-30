@@ -30,13 +30,44 @@
 | 19 | 文本二维码 | `text-to-qrcode` | 已上线 | `src/app/tools/text-to-qrcode/` | `qrcode` 动态 import，尺寸与容错率可选，支持下载 PNG |
 | 20 | 关键词密度 | `keyword-density` | 已上线 | `src/app/tools/keyword-density/` | 英文按单词、中文按相邻二字词统计（`src/lib/text.ts` 的 `keywordDensity`），表格 + 占比条 |
 
+## 图片媒体类（20）
+
+全部基于浏览器原生 Canvas 2D / File API / ObjectURL 实现，**无新增第三方依赖、无网络请求**，图片不会离开本机。通用能力沉淀在 `src/lib/image.ts`、`src/lib/use-source-image.ts`、`src/components/ui/image-ui.tsx`。
+
+| # | 工具 | slug | 状态 | 实现入口 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 图片压缩 | `image-compressor` | 已上线 | `src/app/tools/image-compressor/` | 质量滑杆 + 最大宽度限制，输出 JPG/WebP/AVIF，展示压缩前后体积与减小比例 |
+| 2 | 图片格式转换 | `image-converter` | 已上线 | `src/app/tools/image-converter/` | PNG/JPG/WebP/AVIF 互转，`isEncodeSupported` 特性探测，不支持的格式自动禁用；JPG 透明区域填白 |
+| 3 | 图片裁剪 | `image-cropper` | 已上线 | `src/app/tools/image-cropper/`、`src/components/image-region-select.tsx` | 指针拖拽框选（百分比坐标），内置 1:1/4:3/16:9 等比例预设，按原图像素裁剪 |
+| 4 | 图片缩放 | `image-resizer` | 已上线 | `src/app/tools/image-resizer/` | 宽高像素输入 + 锁定宽高比，50%/原始尺寸快捷按钮，高质量缩放 |
+| 5 | 图片水印 | `image-watermark` | 已上线 | `src/app/tools/image-watermark/` | 文字水印，九宫格定位或斜向平铺，字号按图宽等比缩放，可调颜色与不透明度 |
+| 6 | 抠白底 | `image-bg-remover` | 已上线 | `src/app/tools/image-bg-remover/`、`src/lib/image.ts` 的 `removeSolidBackground` | 以四角颜色为基准泛洪填充，容差可调，输出透明 PNG（棋盘格预览） |
+| 7 | 旋转翻转 | `image-rotate` | 已上线 | `src/app/tools/image-rotate/` | 左右 90°/180° 旋转 + 水平/垂直镜像，90°/270° 自动交换画布宽高 |
+| 8 | 批量重命名 | `image-batch-rename` | 已上线 | `src/app/tools/image-batch-rename/` | 顺序编号（补零）或保留原名加前后缀，预览新旧文件名，浏览器逐个下载改名副本 |
+| 9 | EXIF 工具 | `exif-editor` | 已上线 | `src/app/tools/exif-editor/`、`src/lib/image.ts` 的 `parseExif` | 手写 JPEG APP1/TIFF 解析（大小端、IFD0/Exif/GPS），画布重编码一键清除全部元数据 |
+| 10 | 图片拼接 | `image-merge` | 已上线 | `src/app/tools/image-merge/` | 多图纵向长图/横向拼图，间距与底色可调，缩略图排序与删除 |
+| 11 | 纯色背景图 | `solid-color-image` | 已上线 | `src/app/tools/solid-color-image/` | 色值 + 尺寸生成纯色 PNG，内置常用色板，支持 HEX 手动输入 |
+| 12 | Favicon 生成 | `favicon-generator` | 已上线 | `src/app/tools/favicon-generator/` | 一次生成 16/32/48/64/180/192/512 七个尺寸 PNG，可单张下载或一键全部下载 |
+| 13 | 模糊打码 | `image-mosaic` | 已上线 | `src/app/tools/image-mosaic/`、`src/components/image-region-select.tsx` | 框选区域后降采样再最近邻放大实现像素马赛克，块大小可调 |
+| 14 | 图片调色 | `image-color-adjust` | 已上线 | `src/app/tools/image-color-adjust/` | Canvas filter 调亮度/对比度/饱和度/灰度/复古，参数实时预览、可复位 |
+| 15 | 取色器 | `color-picker` | 已上线 | `src/app/tools/color-picker/`、`src/lib/image.ts` 的 `extractPalette` | 缩放到 96×96 后 4-bit 颜色桶量化，输出前 10 主色 HEX/RGB/占比，点击复制 |
+| 16 | 黑白化 | `image-grayscale` | 已上线 | `src/app/tools/image-grayscale/` | 灰度滤镜或阈值二值化纯黑白，阈值滑杆可调 |
+| 17 | 圆角处理 | `image-rounded-corners` | 已上线 | `src/app/tools/image-rounded-corners/` | 圆角半径按短边百分比，裁剪路径输出透明 PNG |
+| 18 | 海报尺寸校验 | `poster-size-checker` | 已上线 | `src/app/tools/poster-size-checker/` | 内置电商/短视频/公众号/印刷 7 套规格，实际尺寸 ≥ 规格即判定通过 |
+| 19 | 图片加边框 | `image-border` | 已上线 | `src/app/tools/image-border/` | 四周边框宽度与颜色可调，画布外扩后填色 |
+| 20 | 图片转 Base64 | `image-to-base64` | 已上线 | `src/app/tools/image-to-base64/` | FileReader 生成 Data URL 并支持反向还原下载，双向互转 |
+
 ## 共享基础设施
 
 | 模块 | 入口 | 职责 |
 | --- | --- | --- |
 | 工具页骨架 | `src/components/tool-shell.tsx` | 面包屑、标题、分类徽章与内容容器，所有工具页统一复用 |
 | 通用 UI | `src/components/ui/tool-ui.tsx` | 按钮、面板、文本域、复制按钮、统计卡片、错误提示 |
+| 图片通用 UI | `src/components/ui/image-ui.tsx` | 拖拽上传区、滑杆/数字字段、图片预览（含透明棋盘格）、分段选择器、文件信息 |
+| 图片区域框选 | `src/components/image-region-select.tsx` | 指针事件驱动的百分比坐标框选层，裁剪与打码共用 |
 | JSON 视图 | `src/components/json-view.tsx` | `HighlightedJson` 正则分词语法高亮、`JsonTree` 递归折叠树（对象/数组节点可收起，含项数摘要与全展开/全折叠控制） |
+| 图片算法库 | `src/lib/image.ts` | Canvas/Blob 工具、编码格式特性探测、纯色背景泛洪抠除、主色量化、JPEG EXIF 解析 |
+| 图片状态 Hook | `src/lib/use-source-image.ts` | `useSourceImage` 管理源图生命周期，`useGeneratedImage` 异步生成结果图并自动回收 ObjectURL |
 | 文本算法 | `src/lib/text.ts` | 字数统计、LCS diff、洗牌、关键词密度等纯函数 |
 | 加解密 | `src/lib/crypto.ts` | 基于 Web Crypto 的 AES-GCM 加解密（PBKDF2 派生密钥） |
 

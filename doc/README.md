@@ -44,9 +44,11 @@
 | 全局布局与头尾 | `src/app/layout.tsx`、`src/components/site-header.tsx`、`src/components/site-footer.tsx` | HTML 骨架、站点元信息、公共头尾 |
 | 全局样式与主题 | `src/app/globals.css` | Tailwind 入口、品牌色 `brand`、系统字体栈、明暗模式变量 |
 | 工具页骨架与通用 UI | `src/components/tool-shell.tsx`、`src/components/ui/tool-ui.tsx` | 工具页统一布局，以及按钮/面板/文本域/复制/统计卡等复用组件 |
+| 图片处理基础设施 | `src/lib/image.ts`、`src/lib/use-source-image.ts`、`src/components/ui/image-ui.tsx`、`src/components/image-region-select.tsx` | Canvas/Blob 工具与 EXIF 解析、源图/生成图生命周期 Hook、拖拽上传与框选组件，支撑全部图片类工具 |
 | JSON 双模式视图 | `src/components/json-view.tsx` | `HighlightedJson` 语法高亮文本与 `JsonTree` 可折叠树形渲染，供 JSON 格式化工具使用，后续工具可直接复用 |
 | 文本算法与加解密 | `src/lib/text.ts`、`src/lib/crypto.ts` | 字数统计、LCS diff、洗牌、词密度等纯函数；AES-GCM 加解密 |
 | 文本类工具页（19 个已上线） | `src/app/tools/<slug>/` | 每个工具一个路由，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
+| 图片媒体类工具页（20 个已上线） | `src/app/tools/<slug>/` | 压缩、转换、裁剪、水印、抠图、EXIF、拼接、Favicon 等，纯浏览器 Canvas 实现，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
 | 后端能力（规划中） | `src/app/api/` | 短链、动态二维码、会员支付等，尚未开发 |
 
 > 单个工具的状态、入口文件与依赖明细统一维护在 [tool-implementation.md](./tool-implementation.md)，新增或上线工具时必须同步该表。
@@ -69,10 +71,15 @@ src/
 │   ├── tool-shell.tsx       # 工具页统一骨架（面包屑/标题/分类）
 │   ├── tool-icon.tsx        # 内置 SVG 图标组件
 │   ├── json-view.tsx        # JSON 语法高亮 + 可折叠树视图
-│   └── ui/tool-ui.tsx       # 通用 UI 组件
+│   ├── image-region-select.tsx # 图片指针框选层（裁剪/打码共用）
+│   └── ui/
+│       ├── tool-ui.tsx      # 通用 UI 组件
+│       └── image-ui.tsx     # 图片上传区、滑杆、预览等图片专用组件
 ├── lib/
 │   ├── text.ts              # 文本统计、diff、洗牌、词密度
-│   └── crypto.ts            # AES-GCM 文本加解密
+│   ├── crypto.ts            # AES-GCM 文本加解密
+│   ├── image.ts             # Canvas/Blob、抠图、取色、EXIF 解析
+│   └── use-source-image.ts  # 图片源与生成结果的状态 Hook
 └── config/
     ├── tools.ts             # 工具注册表（唯一数据源）
     └── tool-icons.ts        # 图标映射与分类主题色
