@@ -25,8 +25,21 @@
 - AI 生成类流量大但算力成本高，待流量验证后再引入。
 - 每个工具一个独立页面，配独立 SEO 元信息，便于长尾收录。
 
-## 目录规划（后续迭代落地）
+## 目录结构
 
-- `src/app/tools/<slug>/page.tsx`：每个工具一个独立路由页面
+- `src/config/tools.ts`：工具注册表（唯一数据源），定义分类、100 个工具的 slug / 名称 / 描述 / 状态
+- `src/app/page.tsx`：导航首页，从注册表读取数据并按分类分组渲染
+- `src/components/tool-nav.tsx`：导航交互（关键词搜索 + 分类筛选，客户端组件）
+- `src/components/tool-card.tsx`：工具卡片，`available` 渲染为链接、`planned` 显示「即将上线」
+- `src/components/site-header.tsx` / `site-footer.tsx`：站点头尾
+- `src/app/tools/<slug>/page.tsx`：每个工具一个独立路由页面（待开发）
 - `src/app/api/`：后续后端能力（短链、动态二维码、会员支付等）
 - `doc/`：项目文档；飞书同步文件视为只读快照
+
+## 新增工具流程（配置驱动）
+
+1. 在 `src/config/tools.ts` 的 `TOOLS` 中追加一条 `ToolMeta`，`slug` 使用全局唯一的 kebab-case 英文（直接决定 URL，利于 SEO）；
+2. 不填 `status` 或填 `"planned"` 时，导航页自动出现「即将上线」卡片且不可点击；
+3. 创建 `src/app/tools/<slug>/page.tsx` 实现工具页面；
+4. 把该条目的 `status` 改为 `"available"`，导航卡片自动变为可跳转链接——无需改动任何组件代码；
+5. 新分类在 `CATEGORIES` 中登记后，导航页的筛选与分组自动生效。

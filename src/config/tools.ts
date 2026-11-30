@@ -1,0 +1,198 @@
+/**
+ * 工具注册表：导航页与未来工具路由的唯一数据源（single source of truth）。
+ *
+ * 新增一个工具的步骤：
+ * 1. 在 TOOLS 中追加一条 ToolMeta（slug 需全局唯一，使用 kebab-case 英文，利于 SEO）；
+ * 2. status 省略或填 "planned" 时，导航页展示「即将上线」且不可点击；
+ * 3. 开发工具页 src/app/tools/<slug>/page.tsx，完成后把 status 改为 "available"，
+ *    导航卡片自动变为可跳转链接，无需改动任何页面组件。
+ */
+
+export type ToolCategorySlug =
+  | "text"
+  | "image"
+  | "document"
+  | "dev"
+  | "calc"
+  | "creative";
+
+export type ToolStatus = "available" | "planned";
+
+export interface ToolCategory {
+  slug: ToolCategorySlug;
+  name: string;
+  description: string;
+}
+
+export interface ToolMeta {
+  /** URL 路径标识，对应 /tools/<slug>，全局唯一，kebab-case */
+  slug: string;
+  /** 工具名称，导航卡片标题 */
+  name: string;
+  /** 一句话说明，展示在卡片上并参与站内搜索 */
+  description: string;
+  category: ToolCategorySlug;
+  /** 搜索辅助词（别名、英文缩写等），可选 */
+  keywords?: string[];
+  /** 默认 planned；页面上线后置为 available */
+  status?: ToolStatus;
+}
+
+export const CATEGORIES: ToolCategory[] = [
+  {
+    slug: "text",
+    name: "文本类",
+    description: "格式化、转换、清洗与统计，浏览器本地即可完成",
+  },
+  {
+    slug: "image",
+    name: "图片媒体类",
+    description: "压缩、裁剪、转换与水印等图片处理",
+  },
+  {
+    slug: "document",
+    name: "文档表格类",
+    description: "CSV / Excel / PDF 的预览、转换与整理",
+  },
+  {
+    slug: "dev",
+    name: "开发 & 程序员工具",
+    description: "编码、调试与配置生成的开发辅助",
+  },
+  {
+    slug: "calc",
+    name: "计算、校验、生活商务",
+    description: "日期、金额、单位换算与格式校验",
+  },
+  {
+    slug: "creative",
+    name: "创意、营销、创作者工具",
+    description: "二维码、短链、配色与内容排版",
+  },
+];
+
+export const TOOLS: ToolMeta[] = [
+  // ── 文本类（20） ─────────────────────────────────────────────
+  { slug: "json-formatter", name: "JSON 格式化", description: "JSON 在线格式化、压缩与语法校验", category: "text", keywords: ["json", "格式化", "压缩"] },
+  { slug: "text-case-converter", name: "大小写转换", description: "英文文本大小写批量转换", category: "text" },
+  { slug: "text-cleaner", name: "文本清理", description: "去除空格、换行与脏字符", category: "text" },
+  { slug: "word-counter", name: "字数统计", description: "统计中文字数、标点与字符数", category: "text" },
+  { slug: "text-diff", name: "文本对比", description: "两段文本差异对比（diff）", category: "text", keywords: ["diff"] },
+  { slug: "random-name-generator", name: "随机姓名", description: "随机生成中英文姓名", category: "text" },
+  { slug: "nickname-generator", name: "昵称生成", description: "随机生成昵称与网名", category: "text" },
+  { slug: "text-encoder", name: "编码转换", description: "URL、Base64、Unicode 编解码", category: "text", keywords: ["base64", "url encode", "unicode"] },
+  { slug: "simplified-traditional-converter", name: "简繁转换", description: "中文简体与繁体互转", category: "text" },
+  { slug: "pinyin-extractor", name: "拼音提取", description: "提取汉字拼音与首字母", category: "text" },
+  { slug: "text-splitter", name: "文本分割", description: "按行或符号拆分文本", category: "text" },
+  { slug: "text-merger", name: "文本合并", description: "多行文本拼接合并", category: "text" },
+  { slug: "lorem-ipsum-zh", name: "占位文案", description: "生成中文乱数假文", category: "text", keywords: ["lorem", "假文"] },
+  { slug: "web-text-extractor", name: "网页正文提取", description: "粘贴链接提取网页正文", category: "text" },
+  { slug: "dedupe-lines", name: "重复行去重", description: "行去重并统计重复次数", category: "text" },
+  { slug: "shuffle-lines", name: "文本洗牌", description: "句子或文本行随机打乱", category: "text" },
+  { slug: "text-encryption", name: "文本加密", description: "AES 等方式的文本加密解密", category: "text", keywords: ["aes"] },
+  { slug: "markdown-to-html", name: "Markdown 转 HTML", description: "Markdown 实时转换为 HTML", category: "text" },
+  { slug: "text-to-qrcode", name: "文本二维码", description: "将文本内容生成二维码", category: "text", keywords: ["qrcode"] },
+  { slug: "keyword-density", name: "关键词密度", description: "统计词频与关键词密度", category: "text" },
+
+  // ── 图片媒体类（20） ─────────────────────────────────────────
+  { slug: "image-compressor", name: "图片压缩", description: "在线压缩图片、减小文件体积", category: "image" },
+  { slug: "image-converter", name: "图片格式转换", description: "PNG / JPG / WebP / AVIF 互转", category: "image", keywords: ["webp", "avif", "png", "jpg"] },
+  { slug: "image-cropper", name: "图片裁剪", description: "按自定义尺寸裁剪图片", category: "image" },
+  { slug: "image-resizer", name: "图片缩放", description: "按比例或固定尺寸调整大小", category: "image" },
+  { slug: "image-watermark", name: "图片水印", description: "为图片添加文字水印", category: "image" },
+  { slug: "image-bg-remover", name: "抠白底", description: "去除纯色背景，快速处理白底图", category: "image" },
+  { slug: "image-rotate", name: "旋转翻转", description: "图片旋转与镜像翻转", category: "image" },
+  { slug: "image-batch-rename", name: "批量重命名", description: "图片文件批量改名", category: "image" },
+  { slug: "exif-editor", name: "EXIF 工具", description: "查看与清除图片 EXIF 信息", category: "image", keywords: ["exif", "元数据"] },
+  { slug: "image-merge", name: "图片拼接", description: "生成长图或横向拼图", category: "image" },
+  { slug: "solid-color-image", name: "纯色背景图", description: "按色值生成纯色背景图", category: "image" },
+  { slug: "favicon-generator", name: "Favicon 生成", description: "一键生成多尺寸站点图标", category: "image", keywords: ["favicon", "图标"] },
+  { slug: "image-mosaic", name: "模糊打码", description: "图片局部模糊与马赛克", category: "image" },
+  { slug: "image-color-adjust", name: "图片调色", description: "亮度、对比度、饱和度调整", category: "image" },
+  { slug: "color-picker", name: "取色器", description: "提取图片主色调与色值", category: "image" },
+  { slug: "image-grayscale", name: "黑白化", description: "图片转灰度或黑白效果", category: "image" },
+  { slug: "image-rounded-corners", name: "圆角处理", description: "为图片添加圆角", category: "image" },
+  { slug: "poster-size-checker", name: "海报尺寸校验", description: "电商主图与海报尺寸预览校验", category: "image" },
+  { slug: "image-border", name: "图片加边框", description: "批量为图片添加边框", category: "image" },
+  { slug: "image-to-base64", name: "图片转 Base64", description: "图片与 Base64 编码互转", category: "image", keywords: ["base64"] },
+
+  // ── 文档表格类（15） ─────────────────────────────────────────
+  { slug: "csv-viewer", name: "CSV 预览", description: "CSV 在线预览、格式化与校验", category: "document", keywords: ["csv"] },
+  { slug: "json-to-csv", name: "JSON 转 CSV", description: "JSON 数据导出为 CSV", category: "document" },
+  { slug: "csv-to-json", name: "CSV 转 JSON", description: "CSV 解析转换为 JSON", category: "document" },
+  { slug: "excel-viewer", name: "Excel 预览", description: "上传解析 Excel 表头与数据", category: "document", keywords: ["excel", "xlsx", "xls"] },
+  { slug: "table-transpose", name: "行列转换", description: "表格行转列、列转行", category: "document" },
+  { slug: "table-filter-dedupe", name: "表格筛选去重", description: "条件筛选与重复数据清理", category: "document" },
+  { slug: "pdf-split", name: "PDF 拆分", description: "按页面范围拆分 PDF", category: "document", keywords: ["pdf"] },
+  { slug: "pdf-merge", name: "PDF 合并", description: "多个 PDF 文件合并为一个", category: "document" },
+  { slug: "pdf-to-image", name: "PDF 转图片", description: "PDF 页面转为图片预览", category: "document" },
+  { slug: "qrcode-pdf", name: "二维码 PDF", description: "生成包含二维码的 PDF", category: "document" },
+  { slug: "table-sampler", name: "表格随机抽样", description: "从表格数据中随机抽样", category: "document" },
+  { slug: "table-sum", name: "表格批量计算", description: "列求和与批量数值计算", category: "document" },
+  { slug: "table-template", name: "表头模板", description: "生成固定格式的表头模板", category: "document" },
+  { slug: "txt-to-csv", name: "TXT 转 CSV", description: "TXT 文件批量转换为 CSV", category: "document" },
+  { slug: "csv-encoding-check", name: "CSV 编码校验", description: "检测 CSV 文件编码问题", category: "document" },
+
+  // ── 开发 & 程序员工具（15） ──────────────────────────────────
+  { slug: "timestamp-converter", name: "时间戳转换", description: "Unix 时间戳与北京时间互转", category: "dev", keywords: ["timestamp", "时间戳"] },
+  { slug: "color-converter", name: "颜色代码转换", description: "HEX / RGB / HSL 互转", category: "dev", keywords: ["hex", "rgb", "hsl"] },
+  { slug: "regex-tester", name: "正则测试器", description: "正则表达式在线匹配测试", category: "dev", keywords: ["regex", "正则"] },
+  { slug: "uuid-generator", name: "UUID 生成", description: "批量生成 UUID", category: "dev", keywords: ["uuid", "guid"] },
+  { slug: "random-port", name: "随机端口", description: "生成随机可用端口号", category: "dev" },
+  { slug: "js-runner", name: "JS 运行器", description: "在线运行简易 JavaScript", category: "dev", keywords: ["javascript"] },
+  { slug: "password-generator", name: "密码生成器", description: "随机字符串与强密码生成", category: "dev" },
+  { slug: "whois-lookup", name: "Whois 查询", description: "域名注册信息简易查询", category: "dev", keywords: ["whois", "域名"] },
+  { slug: "link-checker", name: "链接检测", description: "检查链接是否可正常访问", category: "dev" },
+  { slug: "cors-tester", name: "CORS 测试", description: "生成跨域 CORS 测试链接", category: "dev", keywords: ["cors"] },
+  { slug: "jwt-decoder", name: "JWT 解码", description: "在线解码查看 JWT 内容", category: "dev", keywords: ["jwt", "token"] },
+  { slug: "http-status-codes", name: "HTTP 状态码表", description: "HTTP 状态码对照查询", category: "dev" },
+  { slug: "placeholder-image", name: "占位图链接", description: "批量生成占位图片链接", category: "dev" },
+  { slug: "robots-txt-generator", name: "robots.txt 生成", description: "生成 robots.txt 配置", category: "dev", keywords: ["robots", "seo"] },
+  { slug: "sitemap-generator", name: "Sitemap 生成", description: "生成 sitemap.xml", category: "dev", keywords: ["sitemap", "seo"] },
+
+  // ── 计算、校验、生活商务（15） ───────────────────────────────
+  { slug: "percentage-calculator", name: "百分比计算器", description: "百分比增减与比例计算", category: "calc" },
+  { slug: "date-diff", name: "日期差计算", description: "计算两个日期相隔天数", category: "calc" },
+  { slug: "date-calculator", name: "日期推算", description: "日期加减天数推算", category: "calc" },
+  { slug: "age-calculator", name: "年龄计算器", description: "按出生日期计算年龄", category: "calc" },
+  { slug: "mortgage-calculator", name: "房贷测算", description: "等额本息与本金简易测算", category: "calc" },
+  { slug: "tax-calculator", name: "个税估算", description: "个人所得税简易估算", category: "calc" },
+  { slug: "currency-converter", name: "汇率换算", description: "多币种实时汇率换算", category: "calc" },
+  { slug: "unit-converter", name: "单位换算", description: "长度、重量、面积单位换算", category: "calc" },
+  { slug: "area-calculator", name: "面积计算器", description: "矩形、圆形等面积计算", category: "calc" },
+  { slug: "discount-calculator", name: "折扣计算器", description: "原价与折扣后价格计算", category: "calc" },
+  { slug: "ratio-calculator", name: "比例换算", description: "比例与比例尺计算", category: "calc" },
+  { slug: "countdown-generator", name: "倒计时生成器", description: "生成自定义倒计时", category: "calc" },
+  { slug: "id-validator", name: "身份证校验", description: "身份证号格式校验（不查真实信息）", category: "calc" },
+  { slug: "phone-validator", name: "手机号校验", description: "手机号格式合法性校验", category: "calc" },
+  { slug: "random-picker", name: "随机抽签", description: "随机点名与抽签工具", category: "calc" },
+
+  // ── 创意、营销、创作者工具（15） ─────────────────────────────
+  { slug: "qrcode-generator", name: "静态二维码", description: "文本或链接生成静态二维码", category: "creative", keywords: ["qrcode", "二维码"] },
+  { slug: "dynamic-qrcode", name: "动态二维码", description: "生成后可在后台修改跳转链接", category: "creative" },
+  { slug: "short-link", name: "短链接生成", description: "长链接一键生成短链", category: "creative" },
+  { slug: "hashtag-generator", name: "标签生成器", description: "社交平台 hashtag 标签生成", category: "creative" },
+  { slug: "title-generator", name: "标题生成器", description: "短视频爆款标题生成", category: "creative" },
+  { slug: "text-truncator", name: "文案字数截断", description: "按限定字数截断文案", category: "creative" },
+  { slug: "gradient-generator", name: "渐变配色", description: "生成 CSS 渐变配色", category: "creative" },
+  { slug: "palette-generator", name: "配色方案", description: "生成色卡与整套配色", category: "creative" },
+  { slug: "ascii-art", name: "字符画生成", description: "在线字符画（ASCII Art）", category: "creative", keywords: ["ascii"] },
+  { slug: "blank-placeholder", name: "空白占位图", description: "生成指定尺寸空白占位图", category: "creative" },
+  { slug: "text-formatter", name: "文案排版", description: "小红书 / 朋友圈换行排版整理", category: "creative" },
+  { slug: "strikethrough-price", name: "划线价文字", description: "商品价格划线促销文字", category: "creative" },
+  { slug: "lucky-draw", name: "幸运抽奖", description: "随机幸运抽奖工具", category: "creative" },
+  { slug: "multilingual-layout", name: "多语对照排版", description: "多语言文案简单对照排版", category: "creative" },
+  { slug: "srt-adjuster", name: "字幕时间轴微调", description: "SRT 字幕时间轴对齐调整", category: "creative", keywords: ["srt", "字幕"] },
+];
+
+export const isToolAvailable = (tool: ToolMeta): boolean =>
+  tool.status === "available";
+
+export const toolHref = (tool: ToolMeta): string => `/tools/${tool.slug}`;
+
+export const getToolBySlug = (slug: string): ToolMeta | undefined =>
+  TOOLS.find((tool) => tool.slug === slug);
+
+export const getToolsByCategory = (
+  categorySlug: ToolCategorySlug,
+): ToolMeta[] => TOOLS.filter((tool) => tool.category === categorySlug);
