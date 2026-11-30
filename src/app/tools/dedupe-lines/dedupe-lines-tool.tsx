@@ -72,7 +72,7 @@ export default function DedupeLinesTool() {
               type="checkbox"
               checked={trimLines}
               onChange={(e) => setTrimLines(e.target.checked)}
-              className="h-4 w-4 accent-[#009a61]"
+                className="h-4 w-4 accent-brand"
             />
             先去除每行首尾空格
           </label>

@@ -44,6 +44,7 @@
 | 全局布局与头尾 | `src/app/layout.tsx`、`src/components/site-header.tsx`、`src/components/site-footer.tsx` | HTML 骨架、站点元信息、公共头尾 |
 | 全局样式与主题 | `src/app/globals.css` | Tailwind 入口、品牌色 `brand`、系统字体栈、明暗模式变量 |
 | 工具页骨架与通用 UI | `src/components/tool-shell.tsx`、`src/components/ui/tool-ui.tsx` | 工具页统一布局，以及按钮/面板/文本域/复制/统计卡等复用组件 |
+| JSON 双模式视图 | `src/components/json-view.tsx` | `HighlightedJson` 语法高亮文本与 `JsonTree` 可折叠树形渲染，供 JSON 格式化工具使用，后续工具可直接复用 |
 | 文本算法与加解密 | `src/lib/text.ts`、`src/lib/crypto.ts` | 字数统计、LCS diff、洗牌、词密度等纯函数；AES-GCM 加解密 |
 | 文本类工具页（19 个已上线） | `src/app/tools/<slug>/` | 每个工具一个路由，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
 | 后端能力（规划中） | `src/app/api/` | 短链、动态二维码、会员支付等，尚未开发 |
@@ -67,6 +68,7 @@ src/
 │   ├── tool-card.tsx        # 单个工具卡片
 │   ├── tool-shell.tsx       # 工具页统一骨架（面包屑/标题/分类）
 │   ├── tool-icon.tsx        # 内置 SVG 图标组件
+│   ├── json-view.tsx        # JSON 语法高亮 + 可折叠树视图
 │   └── ui/tool-ui.tsx       # 通用 UI 组件
 ├── lib/
 │   ├── text.ts              # 文本统计、diff、洗牌、词密度

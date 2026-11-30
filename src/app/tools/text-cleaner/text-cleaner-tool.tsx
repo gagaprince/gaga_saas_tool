@@ -87,7 +87,7 @@ export default function TextCleanerTool() {
                 type="checkbox"
                 checked={enabled.has(option.key)}
                 onChange={() => toggle(option.key)}
-                className="h-4 w-4 accent-[#009a61]"
+                className="h-4 w-4 accent-brand"
               />
               {option.label}
             </label>

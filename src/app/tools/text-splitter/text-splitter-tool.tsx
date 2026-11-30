@@ -98,7 +98,7 @@ export default function TextSplitterTool() {
             type="checkbox"
             checked={trimItems}
             onChange={(e) => setTrimItems(e.target.checked)}
-            className="h-4 w-4 accent-[#009a61]"
+                className="h-4 w-4 accent-brand"
           />
           去除每段首尾空格并丢弃空段
         </label>

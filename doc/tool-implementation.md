@@ -9,7 +9,7 @@
 
 | # | 工具 | slug | 状态 | 实现入口 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | JSON 格式化 | `json-formatter` | 已上线 | `src/app/tools/json-formatter/` | 原生 `JSON.parse/stringify`，支持 2/4/Tab 缩进、压缩、校验与错误定位 |
+| 1 | JSON 格式化 | `json-formatter` | 已上线 | `src/app/tools/json-formatter/`、`src/components/json-view.tsx` | 原生 `JSON.parse/stringify`，支持 2/4/Tab 缩进、压缩、校验与错误定位；结果区双视图：语法高亮文本（key/字符串/数字/布尔/null 分色）与可逐节点折叠的 JSON 树（支持全部展开/折叠、折叠后显示字段数或项数） |
 | 2 | 大小写转换 | `text-case-converter` | 已上线 | `src/app/tools/text-case-converter/` | 大写、小写、词首大写、句首大写、大小写反转，仅作用于英文字母 |
 | 3 | 文本清理 | `text-cleaner` | 已上线 | `src/app/tools/text-cleaner/` | 勾选项组合：trim、去空格、删空行、合并换行、零宽/BOM/控制字符、特殊符号；规则常量集中在组件顶部 |
 | 4 | 字数统计 | `word-counter` | 已上线 | `src/app/tools/word-counter/` | 统计逻辑在 `src/lib/text.ts` 的 `analyzeText`，实时输出 8 项指标 |
@@ -36,6 +36,7 @@
 | --- | --- | --- |
 | 工具页骨架 | `src/components/tool-shell.tsx` | 面包屑、标题、分类徽章与内容容器，所有工具页统一复用 |
 | 通用 UI | `src/components/ui/tool-ui.tsx` | 按钮、面板、文本域、复制按钮、统计卡片、错误提示 |
+| JSON 视图 | `src/components/json-view.tsx` | `HighlightedJson` 正则分词语法高亮、`JsonTree` 递归折叠树（对象/数组节点可收起，含项数摘要与全展开/全折叠控制） |
 | 文本算法 | `src/lib/text.ts` | 字数统计、LCS diff、洗牌、关键词密度等纯函数 |
 | 加解密 | `src/lib/crypto.ts` | 基于 Web Crypto 的 AES-GCM 加解密（PBKDF2 派生密钥） |
 

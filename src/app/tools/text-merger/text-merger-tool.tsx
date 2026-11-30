@@ -52,7 +52,7 @@ export default function TextMergerTool() {
               type="checkbox"
               checked={dropEmpty}
               onChange={(e) => setDropEmpty(e.target.checked)}
-              className="h-4 w-4 accent-[#009a61]"
+                className="h-4 w-4 accent-brand"
             />
             去除空行
           </label>
@@ -61,7 +61,7 @@ export default function TextMergerTool() {
               type="checkbox"
               checked={dedupe}
               onChange={(e) => setDedupe(e.target.checked)}
-              className="h-4 w-4 accent-[#009a61]"
+              className="h-4 w-4 accent-brand"
             />
             合并去重
           </label>
