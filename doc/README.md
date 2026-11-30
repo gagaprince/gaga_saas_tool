@@ -29,8 +29,8 @@
 
 - `src/config/tools.ts`：工具注册表（唯一数据源），定义分类、100 个工具的 slug / 名称 / 描述 / 状态
 - `src/app/page.tsx`：导航首页，从注册表读取数据并按分类分组渲染
-- `src/components/tool-nav.tsx`：导航交互（关键词搜索 + 分类筛选，客户端组件）
-- `src/components/tool-card.tsx`：工具卡片，`available` 渲染为链接、`planned` 显示「即将上线」
+- `src/components/tool-nav.tsx`：极简目录流（关键词搜索 + 分类锚点导航，客户端组件）
+- `src/components/tool-tag.tsx`：纯文字工具标签，悬停浮出工具介绍；`available` 渲染为链接、`planned` 置灰并加圆点标记
 - `src/components/site-header.tsx` / `site-footer.tsx`：站点头尾
 - `src/app/tools/<slug>/page.tsx`：每个工具一个独立路由页面（待开发）
 - `src/app/api/`：后续后端能力（短链、动态二维码、会员支付等）
