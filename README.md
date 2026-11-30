@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SaaS 小工具站
 
-## Getting Started
+面向个人 / 小团队的在线工具站，围绕 SEO 长尾流量搭建，规划 100+ 个独立工具页。完整选题见 [doc/tool-ideas-100.md](./doc/tool-ideas-100.md)。
 
-First, run the development server:
+## 技术栈
+
+- Next.js 16（App Router）+ React 19 + TypeScript
+- Tailwind CSS 4
+- pnpm
+
+## 快速开始
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 [http://localhost:3000](http://localhost:3000) 查看站点。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 常用命令
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 命令 | 说明 |
+| --- | --- |
+| `pnpm dev` | 启动本地开发服务器（热更新） |
+| `pnpm build` | 生产环境构建 |
+| `pnpm start` | 运行生产构建产物 |
+| `pnpm lint` | ESLint 代码检查 |
 
-## Learn More
+## 目录说明
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/`：App Router 页面与路由
+- `public/`：静态资源
+- `doc/`：技术与产品文档（含飞书同步的选题清单），详见 [doc/README.md](./doc/README.md)
