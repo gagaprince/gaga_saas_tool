@@ -29,5 +29,8 @@ pnpm dev
 ## 目录说明
 
 - `src/app/`：App Router 页面与路由
+- `src/components/`：页面组件（导航、工具卡片、图标等）
+- `src/config/`：工具注册表与图标配置（导航页的唯一数据源）
 - `public/`：静态资源
 - `doc/`：技术与产品文档（含飞书同步的选题清单），详见 [doc/README.md](./doc/README.md)
+- `AGENTS.md`：项目规范（含文档与实现同步的强约束）
