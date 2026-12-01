@@ -27,16 +27,16 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
           <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full dark:via-white/15" />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline gap-1.5">
-            <h3 className="truncate text-base font-bold text-zinc-900 dark:text-zinc-100">
-              {tool.name}
-            </h3>
-            <span className="shrink-0 text-xs text-zinc-400 dark:text-zinc-500">
-              [{category.name}]
-            </span>
-          </div>
+          <h3 className="break-words text-base font-bold leading-snug text-zinc-900 dark:text-zinc-100">
+            {tool.name}
+          </h3>
+          <span
+            className={`mt-1.5 inline-flex w-fit rounded-full px-2 py-0.5 text-xs ${theme.tile}`}
+          >
+            {category.name}
+          </span>
           <p
-            className="mt-1 truncate text-[13px] leading-5 text-zinc-500 dark:text-zinc-400"
+            className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-zinc-500 dark:text-zinc-400"
             title={tool.description}
           >
             {tool.description}
