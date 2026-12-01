@@ -12,6 +12,26 @@ const buttonVariants = {
     "border border-zinc-200 bg-white text-zinc-700 hover:border-brand/50 hover:text-brand dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-brand/60 dark:hover:text-brand",
 } as const;
 
+export const inputClass =
+  "rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-sm text-zinc-900 outline-none transition-colors placeholder:text-zinc-400 focus:border-brand/50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+
+export function Field({
+  label,
+  children,
+  className = "",
+}: {
+  label: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <label className={`flex flex-col gap-1.5 text-sm text-zinc-600 dark:text-zinc-300 ${className}`}>
+      <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{label}</span>
+      {children}
+    </label>
+  );
+}
+
 export function ActionButton({
   variant = "ghost",
   className = "",
