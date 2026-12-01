@@ -2,6 +2,8 @@
  * 图片处理共享库：全部基于浏览器 Canvas / File API，无网络请求。
  */
 
+export { downloadBlob, formatBytes } from "./file";
+
 export type OutputFormat = "png" | "jpeg" | "webp" | "avif";
 
 export const FORMAT_OPTIONS: { value: OutputFormat; label: string; mime: string }[] = [
@@ -13,12 +15,6 @@ export const FORMAT_OPTIONS: { value: OutputFormat; label: string; mime: string 
 
 export function mimeOf(format: OutputFormat): string {
   return FORMAT_OPTIONS.find((item) => item.value === format)?.mime ?? "image/png";
-}
-
-export function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
 export function outputFilename(filename: string, suffix: string, ext: string): string {
@@ -79,15 +75,6 @@ export function isEncodeSupported(mime: string): boolean {
   }
   encodeSupportCache.set(mime, supported);
   return supported;
-}
-
-export function downloadBlob(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 export function fileToDataUrl(file: Blob): Promise<string> {
