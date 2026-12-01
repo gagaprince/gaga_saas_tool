@@ -40,15 +40,23 @@
 | SVG 图标集 | `src/components/tool-icon.tsx` | 60 个手写线性图标与 `ToolIcon` 组件 |
 | 导航首页 | `src/app/page.tsx` | 读取注册表渲染标题区与导航组件（服务端组件） |
 | 搜索与分类 Tab | `src/components/tool-nav.tsx` | 客户端组件：关键词实时过滤、分类 Tab 切换、结果计数与空态 |
-| 工具卡片 | `src/components/tool-card.tsx` | 图标 + 名称 + 分类 + 介绍 + 网址 + 进入按钮；`available` 整卡可点、`planned` 置灰显示「即将上线」 |
+| 工具卡片 | `src/components/tool-card.tsx` | 图标 + 完整名称（自动换行不截断）+ 分类徽章（独立一行、按分类着色）+ 介绍 + 网址 + 进入按钮；`available` 整卡可点、`planned` 置灰显示「即将上线」 |
 | 全局布局与头尾 | `src/app/layout.tsx`、`src/components/site-header.tsx`、`src/components/site-footer.tsx` | HTML 骨架、站点元信息、公共头尾 |
 | 全局样式与主题 | `src/app/globals.css` | Tailwind 入口、品牌色 `brand`、系统字体栈、明暗模式变量 |
-| 工具页骨架与通用 UI | `src/components/tool-shell.tsx`、`src/components/ui/tool-ui.tsx` | 工具页统一布局，以及按钮/面板/文本域/复制/统计卡等复用组件 |
+| 工具页骨架与通用 UI | `src/components/tool-shell.tsx`、`src/components/ui/tool-ui.tsx` | 工具页统一布局，以及按钮/面板/文本域/复制/统计卡/表单字段等复用组件与统一输入框样式 |
 | 图片处理基础设施 | `src/lib/image.ts`、`src/lib/use-source-image.ts`、`src/components/ui/image-ui.tsx`、`src/components/image-region-select.tsx` | Canvas/Blob 工具与 EXIF 解析、源图/生成图生命周期 Hook、拖拽上传与框选组件，支撑全部图片类工具 |
+| 文档表格基础设施 | `src/lib/table.ts`、`src/lib/pdf.ts`、`src/lib/file.ts`、`src/components/ui/table-ui.tsx`、`src/components/ui/file-ui.tsx` | RFC 4180 CSV 解析与编码识别、pdf-lib 封装、通用文件读写、表格预览与文件上传组件 |
 | JSON 双模式视图 | `src/components/json-view.tsx` | `HighlightedJson` 语法高亮文本与 `JsonTree` 可折叠树形渲染，供 JSON 格式化工具使用，后续工具可直接复用 |
 | 文本算法与加解密 | `src/lib/text.ts`、`src/lib/crypto.ts` | 字数统计、LCS diff、洗牌、词密度等纯函数；AES-GCM 加解密 |
+| 开发工具算法库 | `src/lib/dev.ts` | 时间戳/时区、颜色互转、UUID/密码/端口随机、JWT 解码、HTTP 状态码、robots/sitemap 生成 |
+| 计算工具算法库 | `src/lib/calc.ts` | 百分比、日期/年龄、房贷、个税、参考汇率、单位换算、面积/折扣/比例、身份证与手机号校验、随机抽签 |
+| 创意工具算法库 | `src/lib/creative.ts` | 标签与标题模板、文案截断/排版/划线价、渐变与和谐配色、ASCII 字库、多语对照、SRT 字幕偏移 |
 | 文本类工具页（19 个已上线） | `src/app/tools/<slug>/` | 每个工具一个路由，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
 | 图片媒体类工具页（20 个已上线） | `src/app/tools/<slug>/` | 压缩、转换、裁剪、水印、抠图、EXIF、拼接、Favicon 等，纯浏览器 Canvas 实现，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
+| 文档表格类工具页（15 个已上线） | `src/app/tools/<slug>/` | CSV/JSON 互转、表格处理、Excel 预览、PDF 拆分合并/渲染/二维码，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
+| 开发类工具页（13 个已上线，2 个待服务端） | `src/app/tools/<slug>/` | 时间戳、颜色、正则、UUID、端口、JS 运行、密码、CORS、JWT、状态码、占位图、robots/sitemap，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
+| 计算生活类工具页（15 个已上线） | `src/app/tools/<slug>/` | 百分比、日期、年龄、房贷、个税、汇率、单位/面积/折扣/比例、倒计时、身份证与手机号校验、抽签，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
+| 创意营销类工具页（13 个已上线，2 个待服务端） | `src/app/tools/<slug>/` | 静态二维码、标签/标题生成、截断、渐变/配色、字符画、占位图、排版、划线价、转盘抽奖、多语对照、SRT 微调，逐个入口见 [tool-implementation.md](./tool-implementation.md) |
 | 后端能力（规划中） | `src/app/api/` | 短链、动态二维码、会员支付等，尚未开发 |
 
 > 单个工具的状态、入口文件与依赖明细统一维护在 [tool-implementation.md](./tool-implementation.md)，新增或上线工具时必须同步该表。
@@ -74,15 +82,26 @@ src/
 │   ├── image-region-select.tsx # 图片指针框选层（裁剪/打码共用）
 │   └── ui/
 │       ├── tool-ui.tsx      # 通用 UI 组件
-│       └── image-ui.tsx     # 图片上传区、滑杆、预览等图片专用组件
+│       ├── image-ui.tsx     # 图片上传区、滑杆、预览等图片专用组件
+│       ├── file-ui.tsx      # 通用文件拖拽上传区
+│       └── table-ui.tsx     # 表格预览与分隔符选择器
 ├── lib/
 │   ├── text.ts              # 文本统计、diff、洗牌、词密度
 │   ├── crypto.ts            # AES-GCM 文本加解密
 │   ├── image.ts             # Canvas/Blob、抠图、取色、EXIF 解析
-│   └── use-source-image.ts  # 图片源与生成结果的状态 Hook
+│   ├── use-source-image.ts  # 图片源与生成结果的状态 Hook
+│   ├── file.ts              # 通用文件下载/读取/体积工具
+│   ├── table.ts             # CSV 解析、编码识别、JSON 展平、列统计
+│   ├── pdf.ts               # pdf-lib 合并/拆分/二维码 PDF 封装
+│   ├── dev.ts               # 开发类：时间戳、颜色、随机、JWT、状态码、SEO 文件生成
+│   ├── calc.ts              # 计算类：日期、房贷、个税、汇率、单位、证件校验等纯函数
+│   └── creative.ts          # 创意类：标签标题、排版、配色、字符画、SRT 等纯函数
 └── config/
     ├── tools.ts             # 工具注册表（唯一数据源）
     └── tool-icons.ts        # 图标映射与分类主题色
+
+src/types/
+└── asset-imports.d.ts       # `*?url` 静态资源导入的 TypeScript 声明（PDF worker）
 ```
 
 ## 新增工具流程（配置驱动）
