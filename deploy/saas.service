@@ -1,0 +1,33 @@
+[Unit]
+Description=SaaS Tools Site (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=saas
+Group=saas
+WorkingDirectory=/opt/saas/app
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+# 可选：环境变量统一放在 /opt/saas/.env（KEY=value，一行一个），文件不存在时忽略
+EnvironmentFile=-/opt/saas/.env
+# Node 路径以 `which node` 为准。推荐用 NodeSource 安装（/usr/bin/node）；
+# 若改用 nvm，Node 位于 /home/saas/.nvm 下，需把下面 ExecStart 改成绝对路径，
+# 并注释掉 ProtectHome=true，否则服务无权读取 nvm 目录。
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=on-failure
+RestartSec=3
+
+# 安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+# 日志统一进 journald，查看：journalctl -u saas -f
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

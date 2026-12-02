@@ -4,18 +4,16 @@ import {
   CATEGORY_THEME,
   getToolIconName,
 } from "@/config/tool-icons";
-import {
-  getCategory,
-  isToolAvailable,
-  toolHref,
-  type ToolMeta,
-} from "@/config/tools";
+import { isToolAvailable, toolHref, type ToolMeta } from "@/config/tools";
+import { getCategoryMessages, formatMessage } from "@/i18n/dictionaries";
+import { useI18n } from "@/i18n/locale-provider";
 
 export function ToolCard({ tool }: { tool: ToolMeta }) {
+  const { t, locale, locHref } = useI18n();
   const available = isToolAvailable(tool);
-  const category = getCategory(tool.category);
+  const categoryName = getCategoryMessages(locale)[tool.category].name;
   const theme = CATEGORY_THEME[tool.category];
-  const href = toolHref(tool);
+  const href = locHref(toolHref(tool));
 
   const body = (
     <div className="flex h-full flex-col gap-3 p-4">
@@ -33,7 +31,7 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
           <span
             className={`mt-1.5 inline-flex w-fit rounded-full px-2 py-0.5 text-xs ${theme.tile}`}
           >
-            {category.name}
+            {categoryName}
           </span>
           <p
             className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-zinc-500 dark:text-zinc-400"
@@ -50,7 +48,7 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
         </span>
         {available ? (
           <span className="group/btn relative ml-3 shrink-0 pb-0.5 text-sm text-brand">
-            进入
+            {t.card.enter}
             <span className="absolute inset-x-1/2 bottom-0 border-b-2 border-transparent transition-all duration-200 group-hover/btn:inset-x-0 group-hover/btn:border-brand" />
           </span>
         ) : (
@@ -58,7 +56,7 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
             title={tool.blockedReason}
             className="ml-3 shrink-0 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500"
           >
-            {tool.blockedReason ? "待服务端" : "即将上线"}
+            {tool.blockedReason ? t.card.blocked : t.card.comingSoon}
           </span>
         )}
       </div>
@@ -71,7 +69,7 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
   if (!available) {
     return (
       <article
-        aria-label={`${tool.name}（即将上线）`}
+        aria-label={formatMessage(t.card.comingSoonAria, { name: tool.name })}
         className={`${cardClass} cursor-not-allowed opacity-60 hover:translate-y-0 hover:border-zinc-200 hover:shadow-none dark:hover:border-zinc-800`}
       >
         {body}

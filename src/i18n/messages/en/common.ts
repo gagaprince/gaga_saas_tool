@@ -1,0 +1,97 @@
+import type { CommonMessages } from "../zh-CN/common";
+
+export const commonEn: CommonMessages = {
+  languageSwitcher: {
+    label: "Language",
+  },
+  footer: {
+    tagline:
+      "Every tool runs on its own page and works entirely in your browser—open and use, no setup required.",
+  },
+  seo: {
+    titleSuffix: "Free online tools that run locally in your browser",
+    description:
+      "嘎嘎的万能工具箱: a free collection of online tools for text, images, documents and spreadsheets, developer work, daily calculations and marketing creation. Everything runs locally in your browser—your data never leaves your device, ready to use instantly.",
+    keywords: ["online tools", "free tools", "toolbox", "browser tools", "productivity tools"],
+    toolTitle: "{name} Online",
+    breadcrumbHome: "Home",
+  },
+  home: {
+    heroDescription:
+      "{count} free online tools covering text, images, documents and spreadsheets, developer utilities, daily calculations, and marketing creation. Tools run locally in your browser whenever possible—your data never leaves your device.",
+  },
+  nav: {
+    searchPlaceholder: "Search tools, e.g. JSON, PDF, QR code…",
+    searchAriaLabel: "Search tools",
+    tabsAriaLabel: "Tool categories",
+    allCategories: "All",
+    noResults: 'No tools match "{query}". Try another keyword.',
+    resultCount: "{count} tools",
+  },
+  card: {
+    enter: "Open",
+    blocked: "Server required",
+    comingSoon: "Coming soon",
+    comingSoonAria: "{name} (coming soon)",
+  },
+  shell: {
+    breadcrumbHome: "All tools",
+    breadcrumbAriaLabel: "Breadcrumb",
+  },
+  notFound: {
+    title: "Page not found",
+    description: "The page you requested no longer exists or the URL is wrong.",
+    backHome: "Back to home",
+  },
+  ui: {
+    copy: "Copy",
+    copied: "Copied",
+    download: "Download",
+    preview: "Preview",
+    sample: "Sample",
+    clear: "Clear",
+    input: "Input",
+    output: "Output",
+    result: "Result",
+    generate: "Generate",
+    regenerate: "Regenerate",
+    generating: "Generating…",
+    replaceImage: "Replace image",
+    replaceFile: "Replace file",
+    parseFailed: "Parsing failed",
+    width: "Width",
+    height: "Height",
+    quantity: "Quantity",
+    originalText: "Original text",
+    inputText: "Input text",
+    outputResult: "Output result",
+    settings: "Settings",
+    paste: "Paste",
+    example: "e.g.",
+    value: "Value",
+    fileName: "File name",
+    fileSize: "File size",
+    originalImage: "Original image",
+    from: "From",
+    to: "To",
+    area: "Area",
+    resultPlaceholder: "The result will appear here in real time",
+    onePerLine: "One entry per line",
+    fileDrop: "Click to choose a file, or drag it here",
+    imageDrop: "Click to choose an image, or drag it here",
+    imageHint:
+      "Supports common formats such as PNG / JPG / WebP / GIF. Files are processed only on this device.",
+    tableColumn: "Column {index}",
+    tableSize: "{rows} rows × {cols} columns",
+    tablePreviewOnly: ", previewing the first {max} rows only",
+    tableRagged:
+      "{count} rows have mismatched column counts (padded to the widest row); the first one is row {row}",
+    jsonArrayItems: "{count} items",
+    jsonObjectFields: "{count} fields",
+    imageSelectRegion: "Drag on the image to select a region",
+    delimComma: "Comma ,",
+    delimSemicolon: "Semicolon ;",
+    delimTab: "Tab",
+    delimPipe: "Pipe |",
+  },
+};

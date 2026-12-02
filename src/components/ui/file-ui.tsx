@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useI18n } from "@/i18n/locale-provider";
 
 export function FileDropzone({
   onFiles,
@@ -15,6 +16,7 @@ export function FileDropzone({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const { t } = useI18n();
 
   return (
     <div
@@ -55,7 +57,7 @@ export function FileDropzone({
         <line x1="12" y1="3" x2="12" y2="15" />
       </svg>
       <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
-        点击选择文件，或拖拽到此处
+        {t.ui.fileDrop}
       </p>
       {hint && <p className="text-xs text-zinc-400">{hint}</p>}
       <input

@@ -1,6 +1,8 @@
 "use client";
 
 import type { TableModel } from "@/lib/table";
+import { formatMessage } from "@/i18n/dictionaries";
+import { useI18n } from "@/i18n/locale-provider";
 
 export function TablePreview({
   model,
@@ -11,6 +13,7 @@ export function TablePreview({
   maxHeight?: string;
   maxRows?: number;
 }) {
+  const { t } = useI18n();
   const visibleRows = model.rows.slice(0, maxRows);
   return (
     <div className="flex flex-col gap-2">
@@ -29,7 +32,7 @@ export function TablePreview({
                   key={index}
                   className="whitespace-nowrap border-b border-l border-zinc-200 px-3 py-2 text-left font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"
                 >
-                  {header || `列 ${index + 1}`}
+                  {header || formatMessage(t.ui.tableColumn, { index: index + 1 })}
                 </th>
               ))}
             </tr>
@@ -57,13 +60,20 @@ export function TablePreview({
         </table>
       </div>
       <p className="text-xs text-zinc-400">
-        共 {model.rows.length} 行 × {model.headers.length} 列
-        {model.rows.length > maxRows ? `，仅预览前 ${maxRows} 行` : ""}
+        {formatMessage(t.ui.tableSize, {
+          rows: model.rows.length,
+          cols: model.headers.length,
+        })}
+        {model.rows.length > maxRows
+          ? formatMessage(t.ui.tablePreviewOnly, { max: maxRows })
+          : ""}
       </p>
       {model.raggedRows.length > 0 && (
         <p className="text-xs text-amber-600 dark:text-amber-400">
-          检测到 {model.raggedRows.length} 行列数不齐（已按最大列数补空），首处位于第{" "}
-          {model.raggedRows[0]} 行
+          {formatMessage(t.ui.tableRagged, {
+            count: model.raggedRows.length,
+            row: model.raggedRows[0],
+          })}
         </p>
       )}
     </div>

@@ -2,9 +2,9 @@
  * 计算、校验、生活商务类工具的纯函数与静态数据，全部在浏览器本地运行。
  */
 
-export function formatNumber(value: number, fractionDigits = 2): string {
+export function formatNumber(value: number, fractionDigits = 2, locale: string = "zh-CN"): string {
   if (!Number.isFinite(value)) return "—";
-  return value.toLocaleString("zh-CN", {
+  return value.toLocaleString(locale, {
     minimumFractionDigits: 0,
     maximumFractionDigits: fractionDigits,
   });
@@ -63,29 +63,41 @@ export interface AgeInfo {
   months: number;
   days: number;
   totalMonths: number;
-  zodiac: string;
-  constellation: string;
+  zodiac: ZodiacKey;
+  constellation: ConstellationKey;
   daysToNextBirthday: number;
 }
 
-const ZODIAC = ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"];
+export type ZodiacKey =
+  | "rat" | "ox" | "tiger" | "rabbit" | "dragon" | "snake"
+  | "horse" | "goat" | "monkey" | "rooster" | "dog" | "pig";
 
-export function getZodiac(year: number): string {
+const ZODIAC: ZodiacKey[] = [
+  "rat", "ox", "tiger", "rabbit", "dragon", "snake",
+  "horse", "goat", "monkey", "rooster", "dog", "pig",
+];
+
+export function getZodiac(year: number): ZodiacKey {
   return ZODIAC[((year - 4) % 12 + 12) % 12];
 }
 
-/** 按公历月日计算星座 */
-export function getConstellation(month: number, day: number): string {
-  const table: [number, number, string][] = [
-    [1, 20, "摩羯座"], [2, 19, "水瓶座"], [3, 21, "双鱼座"], [4, 20, "白羊座"],
-    [5, 21, "金牛座"], [6, 22, "双子座"], [7, 23, "巨蟹座"], [8, 23, "狮子座"],
-    [9, 23, "处女座"], [10, 24, "天秤座"], [11, 23, "天蝎座"], [12, 22, "射手座"],
-    [12, 32, "摩羯座"],
+export type ConstellationKey =
+  | "capricorn" | "aquarius" | "pisces" | "aries"
+  | "taurus" | "gemini" | "cancer" | "leo"
+  | "virgo" | "libra" | "scorpio" | "sagittarius";
+
+/** 按公历月日计算星座，返回与语言无关的键名 */
+export function getConstellation(month: number, day: number): ConstellationKey {
+  const table: [number, number, ConstellationKey][] = [
+    [1, 20, "capricorn"], [2, 19, "aquarius"], [3, 21, "pisces"], [4, 20, "aries"],
+    [5, 21, "taurus"], [6, 22, "gemini"], [7, 23, "cancer"], [8, 23, "leo"],
+    [9, 23, "virgo"], [10, 24, "libra"], [11, 23, "scorpio"], [12, 22, "sagittarius"],
+    [12, 32, "capricorn"],
   ];
   for (const [m, boundary, name] of table) {
     if (month === m && day < boundary) return name;
   }
-  return "摩羯座";
+  return "capricorn";
 }
 
 export function calcAge(birthday: Date, now: Date): AgeInfo | null {
@@ -341,32 +353,33 @@ export function simplifyRatio(a: number, b: number): { a: number; b: number; div
 const ID_WEIGHTS = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
 const ID_CHECK_CODES = ["1", "0", "X", "9", "8", "7", "6", "5", "4", "3", "2"];
 
-export const ID_PROVINCES: Record<string, string> = {
-  "11": "北京", "12": "天津", "13": "河北", "14": "山西", "15": "内蒙古",
-  "21": "辽宁", "22": "吉林", "23": "黑龙江", "31": "上海", "32": "江苏",
-  "33": "浙江", "34": "安徽", "35": "福建", "36": "江西", "37": "山东",
-  "41": "河南", "42": "湖北", "43": "湖南", "44": "广东", "45": "广西",
-  "46": "海南", "50": "重庆", "51": "四川", "52": "贵州", "53": "云南",
-  "54": "西藏", "61": "陕西", "62": "甘肃", "63": "青海", "64": "宁夏",
-  "65": "新疆", "71": "台湾", "81": "香港", "82": "澳门",
-};
+export const ID_PROVINCE_CODES = [
+  "11", "12", "13", "14", "15", "21", "22", "23", "31", "32",
+  "33", "34", "35", "36", "37", "41", "42", "43", "44", "45",
+  "46", "50", "51", "52", "53", "54", "61", "62", "63", "64",
+  "65", "71", "81", "82",
+] as const;
+
+export type IdRejectCode = "format" | "province" | "birthday" | "checksum";
 
 export interface IdCardInfo {
   valid: boolean;
-  reason?: string;
-  province?: string;
+  reasonCode?: IdRejectCode;
+  provinceCode?: string;
   birthday?: string;
-  gender?: string;
+  gender?: "male" | "female";
   age?: number;
 }
 
 export function validateIdCard(raw: string, now: number): IdCardInfo {
   const id = raw.trim().toUpperCase();
   if (!/^\d{17}[\dX]$/.test(id)) {
-    return { valid: false, reason: "格式不符：需为 18 位（最后一位可为 X）" };
+    return { valid: false, reasonCode: "format" };
   }
-  const province = ID_PROVINCES[id.slice(0, 2)];
-  if (!province) return { valid: false, reason: "前两位地区码不存在" };
+  const provinceCode = id.slice(0, 2);
+  if (!ID_PROVINCE_CODES.includes(provinceCode as (typeof ID_PROVINCE_CODES)[number])) {
+    return { valid: false, reasonCode: "province" };
+  }
 
   const year = Number(id.slice(6, 10));
   const month = Number(id.slice(10, 12));
@@ -378,20 +391,20 @@ export function validateIdCard(raw: string, now: number): IdCardInfo {
     birthday.getDate() !== day ||
     birthday.getTime() > now
   ) {
-    return { valid: false, reason: "出生日期不合法" };
+    return { valid: false, reasonCode: "birthday" };
   }
 
   const sum = ID_WEIGHTS.reduce((acc, weight, index) => acc + Number(id[index]) * weight, 0);
   if (ID_CHECK_CODES[sum % 11] !== id[17]) {
-    return { valid: false, reason: "校验位不正确，号码可能有误" };
+    return { valid: false, reasonCode: "checksum" };
   }
 
   const age = calcAge(birthday, new Date(now));
   return {
     valid: true,
-    province,
+    provinceCode,
     birthday: `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
-    gender: Number(id[16]) % 2 === 1 ? "男" : "女",
+    gender: Number(id[16]) % 2 === 1 ? "male" : "female",
     age: age?.years,
   };
 }
@@ -403,24 +416,26 @@ const CU_PREFIXES = new Set(["130", "131", "132", "145", "146", "155", "156", "1
 const CT_PREFIXES = new Set(["133", "149", "153", "162", "173", "174", "177", "180", "181", "189", "190", "191", "193", "199"]);
 const CBN_PREFIXES = new Set(["192"]);
 
+export type PhoneCarrier = "mobile" | "unicom" | "telecom" | "broadnet" | "mvno";
+
 export interface PhoneInfo {
   valid: boolean;
-  carrier?: string;
+  carrier?: PhoneCarrier;
 }
 
 export function validatePhone(raw: string): PhoneInfo {
   const phone = raw.trim().replace(/[\s-]/g, "");
   if (!/^1[3-9]\d{9}$/.test(phone)) return { valid: false };
   const prefix = phone.slice(0, 3);
-  const carrier = CM_PREFIXES.has(prefix)
-    ? "中国移动"
+  const carrier: PhoneCarrier = CM_PREFIXES.has(prefix)
+    ? "mobile"
     : CU_PREFIXES.has(prefix)
-      ? "中国联通"
+      ? "unicom"
       : CT_PREFIXES.has(prefix)
-        ? "中国电信"
+        ? "telecom"
         : CBN_PREFIXES.has(prefix)
-          ? "中国广电"
-          : "虚拟运营商 / 未知";
+          ? "broadnet"
+          : "mvno";
   return { valid: true, carrier };
 }
 

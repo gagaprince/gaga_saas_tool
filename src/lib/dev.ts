@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 /**
  * 开发类工具的纯函数与静态数据，全部在浏览器本地运行。
  */
@@ -11,8 +13,16 @@ export function normalizeTimestamp(raw: number): { seconds: number; isMillis: bo
   return { seconds: isMillis ? Math.floor(raw / 1000) : Math.floor(raw), isMillis };
 }
 
-export function formatInZone(date: Date, timeZone: string): string {
-  return new Intl.DateTimeFormat("zh-CN", {
+const INTL_LOCALE: Record<Locale, string> = {
+  "zh-CN": "zh-CN",
+  "zh-TW": "zh-TW",
+  en: "en-US",
+  ja: "ja-JP",
+  ko: "ko-KR",
+};
+
+export function formatInZone(date: Date, timeZone: string, locale: Locale = "zh-CN"): string {
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     timeZone,
     year: "numeric",
     month: "2-digit",
@@ -24,23 +34,31 @@ export function formatInZone(date: Date, timeZone: string): string {
   }).format(date);
 }
 
-export function relativeTime(target: Date, now: Date): string {
+export type RelativeUnit = "year" | "month" | "day" | "hour" | "minute" | "second";
+
+export interface RelativeTimeInfo {
+  value: number;
+  unit: RelativeUnit;
+  direction: "past" | "future";
+}
+
+/** 返回与语言无关的相对时间结构，单位/前后缀由界面层按当前语言翻译 */
+export function relativeTime(target: Date, now: Date): RelativeTimeInfo {
   const diff = Math.round((target.getTime() - now.getTime()) / 1000);
   const abs = Math.abs(diff);
-  const units: [number, string][] = [
-    [31536000, "年"],
-    [2592000, "月"],
-    [86400, "天"],
-    [3600, "小时"],
-    [60, "分钟"],
+  const units: [number, RelativeUnit][] = [
+    [31536000, "year"],
+    [2592000, "month"],
+    [86400, "day"],
+    [3600, "hour"],
+    [60, "minute"],
   ];
-  for (const [seconds, label] of units) {
+  for (const [seconds, unit] of units) {
     if (abs >= seconds) {
-      const value = Math.floor(abs / seconds);
-      return diff >= 0 ? `${value} ${label}后` : `${value} ${label}前`;
+      return { value: Math.floor(abs / seconds), unit, direction: diff >= 0 ? "future" : "past" };
     }
   }
-  return diff >= 0 ? `${abs} 秒后` : `${abs} 秒前`;
+  return { value: abs, unit: "second", direction: diff >= 0 ? "future" : "past" };
 }
 
 /* ---------------- 颜色 ---------------- */
@@ -186,8 +204,7 @@ export function passwordStrength(password: string): { score: number; label: stri
   if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score += 1;
   if (/\d/.test(password)) score += 1;
   if (/[^a-zA-Z0-9]/.test(password)) score += 1;
-  const labels = ["很弱", "较弱", "一般", "较强", "很强", "极强"];
-  return { score, label: labels[score] };
+  return { score, label: ["veryWeak", "weak", "fair", "strong", "veryStrong", "extreme"][score] };
 }
 
 export function randomPorts(count: number, min: number, max: number): number[] {
@@ -228,7 +245,7 @@ export function decodeJwt(token: string): DecodedJwt {
     return {
       header,
       payload,
-      signaturePreview: parts[2] ? `${parts[2].slice(0, 16)}…` : "（无签名段）",
+      signaturePreview: parts[2] ? `${parts[2].slice(0, 16)}…` : "",
     };
   } catch {
     throw new Error("JWT 内容无法解码，请检查 token 是否完整");
@@ -237,67 +254,79 @@ export function decodeJwt(token: string): DecodedJwt {
 
 /* ---------------- HTTP 状态码 ---------------- */
 
-export interface HttpStatus {
+export type HttpStatusCategoryId =
+  | "info"
+  | "success"
+  | "redirect"
+  | "clientError"
+  | "serverError";
+
+export interface HttpStatusItem {
   code: number;
   name: string;
-  description: string;
 }
 
-export const HTTP_STATUS_GROUPS: { category: string; statuses: HttpStatus[] }[] = [
+export interface HttpStatusGroup {
+  categoryId: HttpStatusCategoryId;
+  statuses: HttpStatusItem[];
+}
+
+/** 状态码的英文名称为协议标准名；分类名与中文说明在工具 messages 中按 code/categoryId 本地化 */
+export const HTTP_STATUS_GROUPS: HttpStatusGroup[] = [
   {
-    category: "1xx 信息响应",
+    categoryId: "info",
     statuses: [
-      { code: 100, name: "Continue", description: "继续，客户端应继续发送请求" },
-      { code: 101, name: "Switching Protocols", description: "切换协议，服务器同意升级协议" },
-      { code: 102, name: "Processing", description: "处理中，服务器已接收但尚未完成" },
+      { code: 100, name: "Continue" },
+      { code: 101, name: "Switching Protocols" },
+      { code: 102, name: "Processing" },
     ],
   },
   {
-    category: "2xx 成功响应",
+    categoryId: "success",
     statuses: [
-      { code: 200, name: "OK", description: "请求成功" },
-      { code: 201, name: "Created", description: "已创建，请求成功并建立了新资源" },
-      { code: 202, name: "Accepted", description: "已接受，请求已排队但未处理完成" },
-      { code: 204, name: "No Content", description: "无内容，成功但响应不含消息体" },
-      { code: 206, name: "Partial Content", description: "部分内容，断点续传或范围请求" },
+      { code: 200, name: "OK" },
+      { code: 201, name: "Created" },
+      { code: 202, name: "Accepted" },
+      { code: 204, name: "No Content" },
+      { code: 206, name: "Partial Content" },
     ],
   },
   {
-    category: "3xx 重定向",
+    categoryId: "redirect",
     statuses: [
-      { code: 301, name: "Moved Permanently", description: "永久重定向，资源已永久迁移" },
-      { code: 302, name: "Found", description: "临时重定向" },
-      { code: 303, name: "See Other", description: "查看其它地址，通常用于 POST 后跳转" },
-      { code: 304, name: "Not Modified", description: "未修改，可直接使用缓存" },
-      { code: 307, name: "Temporary Redirect", description: "临时重定向，保持请求方法不变" },
-      { code: 308, name: "Permanent Redirect", description: "永久重定向，保持请求方法不变" },
+      { code: 301, name: "Moved Permanently" },
+      { code: 302, name: "Found" },
+      { code: 303, name: "See Other" },
+      { code: 304, name: "Not Modified" },
+      { code: 307, name: "Temporary Redirect" },
+      { code: 308, name: "Permanent Redirect" },
     ],
   },
   {
-    category: "4xx 客户端错误",
+    categoryId: "clientError",
     statuses: [
-      { code: 400, name: "Bad Request", description: "请求语法错误，服务器无法理解" },
-      { code: 401, name: "Unauthorized", description: "未认证，需要身份验证" },
-      { code: 403, name: "Forbidden", description: "禁止访问，服务器拒绝执行" },
-      { code: 404, name: "Not Found", description: "资源不存在" },
-      { code: 405, name: "Method Not Allowed", description: "请求方法不被允许" },
-      { code: 408, name: "Request Timeout", description: "请求超时" },
-      { code: 409, name: "Conflict", description: "冲突，资源状态与请求矛盾" },
-      { code: 413, name: "Payload Too Large", description: "请求体过大" },
-      { code: 415, name: "Unsupported Media Type", description: "不支持的媒体类型" },
-      { code: 422, name: "Unprocessable Entity", description: "语义错误，校验失败" },
-      { code: 429, name: "Too Many Requests", description: "请求过于频繁，触发限流" },
+      { code: 400, name: "Bad Request" },
+      { code: 401, name: "Unauthorized" },
+      { code: 403, name: "Forbidden" },
+      { code: 404, name: "Not Found" },
+      { code: 405, name: "Method Not Allowed" },
+      { code: 408, name: "Request Timeout" },
+      { code: 409, name: "Conflict" },
+      { code: 413, name: "Payload Too Large" },
+      { code: 415, name: "Unsupported Media Type" },
+      { code: 422, name: "Unprocessable Entity" },
+      { code: 429, name: "Too Many Requests" },
     ],
   },
   {
-    category: "5xx 服务端错误",
+    categoryId: "serverError",
     statuses: [
-      { code: 500, name: "Internal Server Error", description: "服务器内部错误" },
-      { code: 501, name: "Not Implemented", description: "不支持该请求功能" },
-      { code: 502, name: "Bad Gateway", description: "网关错误，上游返回无效响应" },
-      { code: 503, name: "Service Unavailable", description: "服务暂不可用，过载或维护中" },
-      { code: 504, name: "Gateway Timeout", description: "网关超时" },
-      { code: 505, name: "HTTP Version Not Supported", description: "不支持的 HTTP 版本" },
+      { code: 500, name: "Internal Server Error" },
+      { code: 501, name: "Not Implemented" },
+      { code: 502, name: "Bad Gateway" },
+      { code: 503, name: "Service Unavailable" },
+      { code: 504, name: "Gateway Timeout" },
+      { code: 505, name: "HTTP Version Not Supported" },
     ],
   },
 ];

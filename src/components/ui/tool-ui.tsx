@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { useI18n } from "@/i18n/locale-provider";
 
 const buttonBase =
   "inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
@@ -99,6 +100,7 @@ export function CopyButton({
   text: string;
   disabled?: boolean;
 }) {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -110,7 +112,7 @@ export function CopyButton({
 
   return (
     <ActionButton onClick={handleCopy} disabled={disabled || !text}>
-      {copied ? "已复制" : "复制"}
+      {copied ? t.ui.copied : t.ui.copy}
     </ActionButton>
   );
 }

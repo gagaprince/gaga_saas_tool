@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
+import { useI18n } from "@/i18n/locale-provider";
 
 /** 框选区域，全部坐标为相对图片的百分比（0–100） */
 export interface PercentRegion {
@@ -24,6 +25,7 @@ export function RegionSelect({
   const frameRef = useRef<HTMLDivElement>(null);
   const startRef = useRef({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
+  const { t } = useI18n();
 
   const toPercent = (event: PointerEvent<HTMLDivElement>) => {
     const rect = frameRef.current?.getBoundingClientRect();
@@ -58,7 +60,7 @@ export function RegionSelect({
     <div
       ref={frameRef}
       role="application"
-      aria-label="在图片上拖拽选择区域"
+      aria-label={t.ui.imageSelectRegion}
       onPointerDown={handleDown}
       onPointerMove={handleMove}
       onPointerUp={() => setDragging(false)}

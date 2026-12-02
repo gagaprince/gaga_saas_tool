@@ -4,8 +4,11 @@
  * 新增一个工具的步骤：
  * 1. 在 TOOLS 中追加一条 ToolMeta（slug 需全局唯一，使用 kebab-case 英文，利于 SEO）；
  * 2. status 省略或填 "planned" 时，导航页展示「即将上线」且不可点击；
- * 3. 开发工具页 src/app/tools/<slug>/page.tsx，完成后把 status 改为 "available"，
- *    导航卡片自动变为可跳转链接，无需改动任何页面组件。
+ * 3. 在 src/components/tools/<slug>/ 实现 <slug>-tool.tsx 客户端组件，
+ *    并在 src/config/tool-components.ts 注册 slug → 组件的动态映射；
+ * 4. 完成后把 status 改为 "available"，路由 src/app/[lang]/tools/[slug] 自动生效，
+ *    导航卡片自动变为可跳转链接，无需改动任何页面组件；
+ * 5. 多语言名称与说明在 src/i18n/messages/tools/ 补充，详见 doc/i18n.md。
  */
 
 export type ToolCategorySlug =

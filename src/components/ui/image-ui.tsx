@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import { useI18n } from "@/i18n/locale-provider";
 
 export function ImageDropzone({
   onFiles,
@@ -13,6 +14,7 @@ export function ImageDropzone({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const { t } = useI18n();
 
   const pickFiles = (files: FileList | null) => {
     if (!files) return;
@@ -59,10 +61,10 @@ export function ImageDropzone({
         <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
       </svg>
       <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
-        点击选择图片，或拖拽到此处
+        {t.ui.imageDrop}
       </p>
       <p className="text-xs text-zinc-400">
-        {hint ?? "支持 PNG / JPG / WebP / GIF 等常见格式，文件仅在本机处理"}
+        {hint ?? t.ui.imageHint}
       </p>
       <input
         ref={inputRef}

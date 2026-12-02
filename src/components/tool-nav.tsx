@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { ToolCard } from "@/components/tool-card";
 import type { ToolCategory, ToolCategorySlug, ToolMeta } from "@/config/tools";
+import { formatMessage } from "@/i18n/dictionaries";
+import { useI18n } from "@/i18n/locale-provider";
 
 type FilterValue = "all" | ToolCategorySlug;
 
@@ -12,6 +14,7 @@ interface ToolNavProps {
 }
 
 export function ToolNav({ categories, tools }: ToolNavProps) {
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<FilterValue>("all");
 
@@ -60,8 +63,8 @@ export function ToolNav({ categories, tools }: ToolNavProps) {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="搜索工具，如 JSON、PDF、二维码…"
-          aria-label="搜索工具"
+          placeholder={t.nav.searchPlaceholder}
+          aria-label={t.nav.searchAriaLabel}
           className="h-11 w-full rounded-md border border-transparent bg-zinc-100 pl-11 pr-4 text-sm text-zinc-900 outline-none transition-colors placeholder:text-zinc-400 focus:border-brand/40 focus:bg-white dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:bg-zinc-900"
         />
       </div>
@@ -69,11 +72,11 @@ export function ToolNav({ categories, tools }: ToolNavProps) {
       <div className="relative">
         <ul
           role="tablist"
-          aria-label="工具分类"
+          aria-label={t.nav.tabsAriaLabel}
           className="flex gap-1 overflow-x-auto pb-1 text-[15px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {[
-            { slug: "all" as FilterValue, name: "全部" },
+            { slug: "all" as FilterValue, name: t.nav.allCategories },
             ...categories.map((category) => ({
               slug: category.slug as FilterValue,
               name: category.name,
@@ -115,12 +118,12 @@ export function ToolNav({ categories, tools }: ToolNavProps) {
 
       {filteredTools.length === 0 ? (
         <div className="rounded-lg border border-dashed border-zinc-300 py-16 text-center text-sm text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
-          没有找到与「{query}」匹配的工具，换个关键词试试。
+          {formatMessage(t.nav.noResults, { query })}
         </div>
       ) : (
         <>
           <p className="text-xs text-zinc-400">
-            共 {filteredTools.length} 个工具
+            {formatMessage(t.nav.resultCount, { count: filteredTools.length })}
           </p>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {filteredTools.map((tool) => (

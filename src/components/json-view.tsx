@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { formatMessage } from "@/i18n/dictionaries";
+import { useI18n } from "@/i18n/locale-provider";
 
 type JsonObject = Record<string, unknown>;
 
@@ -118,6 +120,7 @@ interface JsonNodeProps {
 }
 
 function JsonNode({ name, value, depth, defaultCollapsed }: JsonNodeProps) {
+  const { t } = useI18n();
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const indent = { paddingLeft: depth * 18 };
 
@@ -165,7 +168,10 @@ function JsonNode({ name, value, depth, defaultCollapsed }: JsonNodeProps) {
             <>
               <span className="text-zinc-400">…</span>
               <span className="rounded bg-zinc-200/70 px-1.5 py-0.5 text-xs text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
-                {entries.length} {isArray ? "项" : "个字段"}
+                {formatMessage(
+                  isArray ? t.ui.jsonArrayItems : t.ui.jsonObjectFields,
+                  { count: entries.length },
+                )}
               </span>
             </>
           )}

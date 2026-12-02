@@ -314,11 +314,16 @@ export function strikethroughText(text: string): string {
     .join("");
 }
 
-export function buildPromoPrice(original: string, current: string): string {
+export interface PromoLabels {
+  original: string;
+  deal: string;
+}
+
+export function buildPromoPrice(original: string, current: string, labels: PromoLabels): string {
   if (!original && !current) return "";
   const parts: string[] = [];
-  if (original) parts.push(`原价 ${strikethroughText(original)}`);
-  if (current) parts.push(`🔥 限时到手价 ${current}`);
+  if (original) parts.push(`${labels.original} ${strikethroughText(original)}`);
+  if (current) parts.push(`🔥 ${labels.deal} ${current}`);
   return parts.join("　");
 }
 
@@ -326,7 +331,17 @@ export function buildPromoPrice(original: string, current: string): string {
 
 export type MultilingualMode = "interleave" | "markdown" | "inline";
 
-export function layoutMultilingual(left: string, right: string, mode: MultilingualMode): string {
+export interface MultilingualHeaders {
+  left: string;
+  right: string;
+}
+
+export function layoutMultilingual(
+  left: string,
+  right: string,
+  mode: MultilingualMode,
+  headers: MultilingualHeaders = { left: "原文", right: "译文" },
+): string {
   const aLines = left.split(/\r?\n/).map((line) => line.trim());
   const bLines = right.split(/\r?\n/).map((line) => line.trim());
   const length = Math.max(aLines.length, bLines.length);
@@ -341,7 +356,7 @@ export function layoutMultilingual(left: string, right: string, mode: Multilingu
     return rows.map(([a, b]) => `${a}　｜　${b}`).join("\n");
   }
   return [
-    "| 原文 | 译文 |",
+    `| ${headers.left} | ${headers.right} |`,
     "| --- | --- |",
     ...rows.map(([a, b]) => `| ${a.replaceAll("|", "\\|")} | ${b.replaceAll("|", "\\|")} |`),
   ].join("\n");

@@ -21,31 +21,48 @@ export async function mergePdf(files: File[]): Promise<Blob> {
 }
 
 /** 解析 "1-3, 5, 8-10" 形式的页码范围，页码从 1 开始，自动去重排序并裁剪到总页数 */
+export type PdfRangeErrorCode =
+  | "empty"
+  | "invalidToken"
+  | "startAtOne"
+  | "reversed"
+  | "outOfRange";
+
+export type PdfRangeError = {
+  code: PdfRangeErrorCode;
+  token?: string;
+  page?: number;
+  totalPages?: number;
+};
+
 export function parsePageRanges(
   input: string,
   totalPages: number,
-): { ranges: [number, number][]; error: string } {
+): { ranges: [number, number][]; error: PdfRangeError | null } {
   const ranges: [number, number][] = [];
   const tokens = input
     .split(/[,，;；]/)
     .map((token) => token.trim())
     .filter(Boolean);
   if (tokens.length === 0) {
-    return { ranges, error: "请输入至少一个页码或范围" };
+    return { ranges, error: { code: "empty" } };
   }
   for (const token of tokens) {
     const match = token.match(/^(\d+)(?:\s*[-–~]\s*(\d+))?$/);
-    if (!match) return { ranges: [], error: `「${token}」不是合法的页码范围` };
+    if (!match) return { ranges: [], error: { code: "invalidToken", token } };
     const start = Number(match[1]);
     const end = match[2] ? Number(match[2]) : start;
-    if (start < 1 || end < 1) return { ranges: [], error: "页码必须从 1 开始" };
-    if (end < start) return { ranges: [], error: `范围「${token}」结束页小于起始页` };
+    if (start < 1 || end < 1) return { ranges: [], error: { code: "startAtOne" } };
+    if (end < start) return { ranges: [], error: { code: "reversed", token } };
     if (start > totalPages) {
-      return { ranges: [], error: `页码 ${start} 超出总页数 ${totalPages}` };
+      return {
+        ranges: [],
+        error: { code: "outOfRange", page: start, totalPages },
+      };
     }
     ranges.push([start, Math.min(end, totalPages)]);
   }
-  return { ranges, error: "" };
+  return { ranges, error: null };
 }
 
 export async function splitPdf(

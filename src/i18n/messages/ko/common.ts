@@ -1,0 +1,97 @@
+import type { CommonMessages } from "../zh-CN/common";
+
+export const commonKo: CommonMessages = {
+  languageSwitcher: {
+    label: "언어",
+  },
+  footer: {
+    tagline:
+      "각 도구는 전용 페이지에서 동작하며 모든 처리는 브라우저에서 로컬로 이루어집니다. 열면 바로 사용할 수 있습니다.",
+  },
+  seo: {
+    titleSuffix: "무료 온라인 도구 모음, 브라우저 로컬 처리",
+    description:
+      "嘎嘎的万能工具箱: 텍스트, 이미지, 문서·스프레드시트, 개발 지원, 생활 계산, 마케팅 창작을 아우르는 무료 온라인 도구 모음입니다. 모든 처리는 브라우저에서 로컬로 이루어져 데이터가 외부로 전송되지 않고, 열면 바로 사용할 수 있습니다.",
+    keywords: ["온라인 도구", "무료 도구", "도구 모음", "브라우저 도구", "생산성 도구"],
+    toolTitle: "{name} 온라인 사용",
+    breadcrumbHome: "홈",
+  },
+  home: {
+    heroDescription:
+      "텍스트, 이미지, 문서·스프레드시트, 개발 지원, 생활 계산, 마케팅 창작 도구 {count}개를 모았습니다. 가능한 한 브라우저에서 로컬 처리하는 도구를 우선 제공하여 데이터가 외부로 전송되지 않고, 열면 바로 사용할 수 있습니다.",
+  },
+  nav: {
+    searchPlaceholder: "도구 검색(예: JSON, PDF, QR코드…)",
+    searchAriaLabel: "도구 검색",
+    tabsAriaLabel: "도구 카테고리",
+    allCategories: "전체",
+    noResults: "「{query}」와 일치하는 도구가 없습니다. 다른 키워드를 입력해 보세요.",
+    resultCount: "총 {count}개 도구",
+  },
+  card: {
+    enter: "열기",
+    blocked: "서버 대기 중",
+    comingSoon: "준비 중",
+    comingSoonAria: "{name}(준비 중)",
+  },
+  shell: {
+    breadcrumbHome: "전체 도구",
+    breadcrumbAriaLabel: "이동 경로",
+  },
+  notFound: {
+    title: "페이지를 찾을 수 없습니다",
+    description: "요청한 페이지가 종료되었거나 주소가 올바르지 않습니다.",
+    backHome: "홈으로 돌아가기",
+  },
+  ui: {
+    copy: "복사",
+    copied: "복사됨",
+    download: "다운로드",
+    preview: "미리보기",
+    sample: "예시",
+    clear: "지우기",
+    input: "입력",
+    output: "출력",
+    result: "결과",
+    generate: "생성",
+    regenerate: "다시 생성",
+    generating: "생성 중…",
+    replaceImage: "이미지 변경",
+    replaceFile: "파일 변경",
+    parseFailed: "파싱 실패",
+    width: "너비",
+    height: "높이",
+    quantity: "수량",
+    originalText: "원본 텍스트",
+    inputText: "텍스트 입력",
+    outputResult: "출력 결과",
+    settings: "설정",
+    paste: "붙여넣기",
+    example: "예",
+    value: "값",
+    fileName: "파일명",
+    fileSize: "파일 크기",
+    originalImage: "원본 이미지",
+    from: "부터",
+    to: "까지",
+    area: "면적",
+    resultPlaceholder: "결과가 여기에 실시간으로 표시됩니다",
+    onePerLine: "한 줄에 하나씩",
+    fileDrop: "클릭하여 파일 선택, 또는 여기로 끌어다 놓기",
+    imageDrop: "클릭하여 이미지 선택, 또는 여기로 끌어다 놓기",
+    imageHint:
+      "PNG / JPG / WebP / GIF 등 일반적인 형식을 지원합니다. 파일은 이 기기에서만 처리됩니다.",
+    tableColumn: "{index}열",
+    tableSize: "총 {rows}행 × {cols}열",
+    tablePreviewOnly: ", 처음 {max}행만 미리보기",
+    tableRagged:
+      "열 개수가 일치하지 않는 행이 {count}개 있습니다(최대 열 수에 맞춰 빈칸 채움). 첫 번째 위치는 {row}행입니다",
+    jsonArrayItems: "항목 {count}개",
+    jsonObjectFields: "필드 {count}개",
+    imageSelectRegion: "이미지 위를 드래그하여 영역 선택",
+    delimComma: "쉼표 ,",
+    delimSemicolon: "세미콜론 ;",
+    delimTab: "탭 Tab",
+    delimPipe: "파이프 |",
+  },
+};

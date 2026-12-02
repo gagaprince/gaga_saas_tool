@@ -1,0 +1,97 @@
+import type { CommonMessages } from "../zh-CN/common";
+
+export const commonJa: CommonMessages = {
+  languageSwitcher: {
+    label: "言語",
+  },
+  footer: {
+    tagline:
+      "各ツールは専用ページで動作し、すべてブラウザ内でローカル処理。開いてすぐ使えます。",
+  },
+  seo: {
+    titleSuffix: "無料オンラインツール集、ブラウザでローカル処理",
+    description:
+      "嘎嘎的万能工具箱：テキスト、画像、ドキュメント・表計算、開発支援、生活計算、マーケティング制作に対応した無料のオンラインツール集。すべてブラウザ内でローカル処理され、データは外部に送信されず、開いてすぐ使えます。",
+    keywords: ["オンラインツール", "無料ツール", "ツールボックス", "ブラウザツール", "作業効率化"],
+    toolTitle: "{name}をオンラインで利用",
+    breadcrumbHome: "ホーム",
+  },
+  home: {
+    heroDescription:
+      "テキスト、画像、ドキュメント・表計算、開発支援、生活計算、マーケティング制作に対応したオンラインツール {count} 個を収録。できる限りブラウザ内でローカル処理するツールを優先し、データは外部に送信されず、開いてすぐ利用できます。",
+  },
+  nav: {
+    searchPlaceholder: "ツールを検索（例：JSON、PDF、QRコード…）",
+    searchAriaLabel: "ツールを検索",
+    tabsAriaLabel: "ツールカテゴリ",
+    allCategories: "すべて",
+    noResults: "「{query}」に一致するツールが見つかりません。別のキーワードをお試しください。",
+    resultCount: "全 {count} 個のツール",
+  },
+  card: {
+    enter: "開く",
+    blocked: "サーバー待ち",
+    comingSoon: "近日公開",
+    comingSoonAria: "{name}（近日公開）",
+  },
+  shell: {
+    breadcrumbHome: "すべてのツール",
+    breadcrumbAriaLabel: "パンくずリスト",
+  },
+  notFound: {
+    title: "ページが見つかりません",
+    description: "お探しのページは終了したか、URL に誤りがあります。",
+    backHome: "ホームに戻る",
+  },
+  ui: {
+    copy: "コピー",
+    copied: "コピー済み",
+    download: "ダウンロード",
+    preview: "プレビュー",
+    sample: "サンプル",
+    clear: "クリア",
+    input: "入力",
+    output: "出力",
+    result: "結果",
+    generate: "生成",
+    regenerate: "再生成",
+    generating: "生成中…",
+    replaceImage: "画像を変更",
+    replaceFile: "ファイルを変更",
+    parseFailed: "解析に失敗しました",
+    width: "幅",
+    height: "高さ",
+    quantity: "数量",
+    originalText: "元のテキスト",
+    inputText: "テキスト入力",
+    outputResult: "出力結果",
+    settings: "設定",
+    paste: "貼り付け",
+    example: "例",
+    value: "値",
+    fileName: "ファイル名",
+    fileSize: "ファイルサイズ",
+    originalImage: "元画像",
+    from: "から",
+    to: "まで",
+    area: "面積",
+    resultPlaceholder: "結果はここにリアルタイムで表示されます",
+    onePerLine: "1 行に 1 件",
+    fileDrop: "クリックしてファイルを選択、またはここにドラッグ",
+    imageDrop: "クリックして画像を選択、またはここにドラッグ",
+    imageHint:
+      "PNG / JPG / WebP / GIF などの一般的な形式に対応。ファイルはこの端末内でのみ処理されます。",
+    tableColumn: "列 {index}",
+    tableSize: "全 {rows} 行 × {cols} 列",
+    tablePreviewOnly: "（先頭 {max} 行のみプレビュー）",
+    tableRagged:
+      "列数が揃っていない行が {count} 件あります（最大列数に合わせて補完）。最初の該当は {row} 行目です",
+    jsonArrayItems: "{count} 項目",
+    jsonObjectFields: "{count} フィールド",
+    imageSelectRegion: "画像上をドラッグして範囲を選択",
+    delimComma: "カンマ ,",
+    delimSemicolon: "セミコロン ;",
+    delimTab: "タブ Tab",
+    delimPipe: "縦線 |",
+  },
+};

@@ -1,0 +1,34 @@
+# gagaprince 适配版 systemd 单元。
+# 与 saas.service 的差异：Node 22 以官方二进制安装在 /opt/node22（服务器无法
+# 访问 GitHub，不能走 nvm/NodeSource），ExecStart 使用其绝对路径；
+# 二进制位于 /opt 而非 /home，ProtectHome=true 可保留。
+# 部署位置：/etc/systemd/system/saas.service
+
+[Unit]
+Description=SaaS Tools Site (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=saas
+Group=saas
+WorkingDirectory=/opt/saas/app
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+EnvironmentFile=-/opt/saas/.env
+ExecStart=/opt/node22/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=on-failure
+RestartSec=3
+
+# 安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
